@@ -24,6 +24,7 @@ if (!['development', 'test', 'production'].includes(nodeEnv)) {
 }
 
 module.exports = {
+  applications: require('./applications')(jwtSecret),
   nodeEnv,
   port: getInteger('PORT', 3000),
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',

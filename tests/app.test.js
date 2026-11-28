@@ -2,6 +2,8 @@ const { after, test } = require('node:test');
 const assert = require('node:assert/strict');
 
 process.env.NODE_ENV = 'test';
+process.env.APPLICATION_JWT_SECRET = require('node:crypto').randomBytes(32).toString('hex');
+process.env.APPLICATION_CLIENTS = '{}';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret-with-at-least-32-characters';
 
 const app = require('../src/app');
