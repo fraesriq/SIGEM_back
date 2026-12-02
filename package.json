@@ -5,6 +5,7 @@
   "description": "API REST de SIGEM PyME con Node.js, Express y MySQL",
   "main": "src/server.js",
   "scripts": {
+    "client": "node bin/client.js",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test"

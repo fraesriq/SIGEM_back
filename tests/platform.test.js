@@ -6,6 +6,7 @@ const jwt = require('jsonwebtoken');
 
 const secret = randomBytes(32).toString('hex');
 process.env.NODE_ENV = 'test';
+process.env.APPLICATION_CLIENT_STORE = 'env';
 process.env.JWT_SECRET = randomBytes(32).toString('hex');
 process.env.APPLICATION_JWT_SECRET = randomBytes(32).toString('hex');
 process.env.APPLICATION_CLIENTS = JSON.stringify({ portal: createHash('sha256').update(secret).digest('hex') });
