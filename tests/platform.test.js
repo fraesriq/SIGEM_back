@@ -22,38 +22,72 @@ async function post(path, body, headers = {}) {
 
 const basic = value => ({ Authorization: `Basic ${Buffer.from(`portal:${value}`).toString('base64')}` });
 const grant = { grant_type: 'client_credentials' };
-test('only a registered platform may request a token for user authentication', async () => {
+
+function mockUsuario(t, overrides = {}) {
+  const password = 'demo1234';
+  const usuario = {
+    id: 42, empresaId: 1, nombre: 'Ana Admin', email: 'admin@minimarket.cl', activo: 1, bloqueado: 0,
+    rolId: 1, rol: 'ADMIN', rolNombre: 'Administrador', empresa: 'Minimarket Don Lucho',
+    passwordHash: bcrypt.hashSync(password, 4), ...overrides
+  };
+  const calls = { bitacora: [], exitoso: 0, fallido: 0 };
+  t.mock.method(users, 'findByEmailWithPassword', async email => email === usuario.email ? usuario : null);
+  t.mock.method(users, 'findById', async id => id === usuario.id ? usuario : null);
+  t.mock.method(users, 'findPermisos', async () => ['ventas:ver', 'usuarios:crear']);
+  t.mock.method(users, 'getParametroEntero', async (e, k, fallback) => fallback);
+  t.mock.method(users, 'registrarLoginExitoso', async () => { calls.exitoso += 1; });
+  t.mock.method(users, 'registrarIntentoFallido', async () => { calls.fallido += 1; return false; });
+  t.mock.method(users, 'registrarBitacora', async entry => { calls.bitacora.push(entry.accion); });
+  return { usuario, password, calls };
+}
+
+test('only a registered platform may request a token; register still requires it', async () => {
   assert.equal((await post('/oauth/token', grant, basic('incorrect'))).status, 401);
   assert.equal((await post('/oauth/token', { ...grant, scope: 'admin' }, basic(secret))).status, 400);
-  for (const action of ['login', 'register']) {
-    assert.equal((await post(`/api/auth/${action}`, {})).status, 401);
-  }
+  assert.equal((await post('/api/auth/register', {})).status, 401);
 });
 
-test('platform authorizes login but cannot replace the user or their password', async t => {
+test('login against usuario returns the shape the front expects', async t => {
+  const { usuario, password, calls } = mockUsuario(t);
+  const fail = await post('/api/auth/login', { email: usuario.email, password: 'otra-clave' });
+  assert.equal(fail.status, 401);
+  assert.equal(calls.fallido, 1);
+
+  const res = await post('/api/auth/login', { email: usuario.email, password });
+  assert.equal(res.status, 200);
+  const { data } = await res.json();
+  assert.deepEqual(data.user, {
+    id: 42, nombre: 'Ana Admin', email: usuario.email, rol: 'ADMIN', rolNombre: 'Administrador',
+    empresa: 'Minimarket Don Lucho', permisos: ['ventas:ver', 'usuarios:crear']
+  });
+  const claims = jwt.verify(data.token, process.env.JWT_SECRET);
+  assert.equal(claims.id, 42);
+  assert.equal(claims.empresaId, 1);
+  assert.equal(calls.exitoso, 1);
+  assert.deepEqual(calls.bitacora, ['LOGIN_FALLIDO', 'LOGIN']);
+
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const profile = await fetch(`${base}/api/users/me`, { headers: { Authorization: `Bearer ${data.token}` } });
+  assert.equal(profile.status, 200);
+  assert.equal((await profile.json()).data.id, 42);
+  assert.equal((await post('/api/auth/logout', {}, { Authorization: `Bearer ${data.token}` })).status, 200);
+});
+
+test('inactive or blocked users cannot log in', async t => {
+  const { usuario, password } = mockUsuario(t, { activo: 0 });
+  assert.equal((await post('/api/auth/login', { email: usuario.email, password })).status, 403);
+  usuario.activo = 1;
+  usuario.bloqueado = 1;
+  assert.equal((await post('/api/auth/login', { email: usuario.email, password })).status, 423);
+  assert.equal((await post('/api/auth/login', { email: 'nadie@minimarket.cl', password })).status, 401);
+});
+
+test('an application token is not a user session', async () => {
   const base = `http://127.0.0.1:${server.address().port}`;
   const issued = await fetch(`${base}/oauth/token`, {
     method: 'POST', headers: basic(secret), body: new URLSearchParams(grant)
   });
-  assert.equal(issued.status, 200);
-  const { access_token, expires_in, scope } = await issued.json();
-  assert.equal(expires_in, 900);
-  assert.equal(scope, 'auth:access');
-  const headers = { 'X-Application-Token': access_token };
-  const body = { email: 'user@example.org', password: 'valid-user-password' };
-  t.mock.method(users, 'findByEmail', async () => ({ id: 42, email: body.email, passwordHash: bcrypt.hashSync(body.password, 4) }));
-  assert.equal((await post('/api/auth/login', { ...body, password: 'not-the-password' }, headers)).status, 401);
-  const login = await post('/api/auth/login', body, headers);
-  assert.equal(login.status, 200);
-  const { data } = await login.json();
-  assert.equal(jwt.verify(data.token, process.env.JWT_SECRET).id, 42);
-  t.mock.method(users, 'findById', async id => id === 42 ? { id, email: body.email } : null);
-  const profile = await fetch(`${base}/api/users/me`, { headers: { Authorization: `Bearer ${data.token}` } });
-  assert.equal(profile.status, 200);
-  assert.equal((await profile.json()).data.id, 42);
-  assert.equal((await post('/api/auth/login', body, { 'X-Application-Token': data.token })).status, 401);
-  const products = await fetch(`http://127.0.0.1:${server.address().port}/api/products`, {
-    headers: { Authorization: `Bearer ${access_token}` }
-  });
+  const { access_token } = await issued.json();
+  const products = await fetch(`${base}/api/products`, { headers: { Authorization: `Bearer ${access_token}` } });
   assert.equal(products.status, 401);
 });

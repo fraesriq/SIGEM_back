@@ -1,0 +1,86 @@
+const express = require('express');
+const pool = require('../../config/database');
+const { authenticate } = require('../../middlewares/auth.middleware');
+const { requirePermiso } = require('../../middlewares/permission.middleware');
+const { success } = require('../../utils/response');
+
+// Rutas montadas en /api: /productos, /inventario/kardex, /conteos/actual
+const router = express.Router();
+const ver = [authenticate, requirePermiso('inventario:ver')];
+
+router.get('/productos', ver, async (req, res) => {
+  const [rows] = await pool.execute(
+    `SELECT p.id, p.codigo, p.codigo_barras AS codigoBarras, p.nombre, COALESCE(c.nombre, 'Sin categoría') AS categoria,
+            p.unidad_medida AS unidad, p.costo_promedio AS costoPromedio, p.precio_venta AS precioVenta,
+            COALESCE(s.stock_total, 0) AS stock, p.stock_minimo AS stockMinimo, p.stock_maximo AS stockMaximo,
+            (SELECT MIN(l.fecha_vencimiento) FROM lote l
+              WHERE l.producto_id = p.id AND l.cantidad_actual > 0 AND l.fecha_vencimiento IS NOT NULL) AS vencimiento,
+            p.activo
+       FROM producto p
+       LEFT JOIN categoria c ON c.id = p.categoria_id
+       LEFT JOIN v_stock_total s ON s.producto_id = p.id AND s.empresa_id = p.empresa_id
+      WHERE p.empresa_id = ?
+      ORDER BY p.nombre`,
+    [req.user.empresaId]
+  );
+  return success(res, rows.map((p) => ({
+    ...p,
+    codigoBarras: p.codigoBarras || undefined,
+    stockMaximo: p.stockMaximo ?? undefined,
+    vencimiento: p.vencimiento || undefined,
+    activo: Boolean(p.activo)
+  })));
+});
+
+router.get('/inventario/kardex', ver, async (req, res) => {
+  const [rows] = await pool.execute(
+    `SELECT m.id, DATE_FORMAT(m.fecha, '%Y-%m-%d %H:%i') AS fecha, p.nombre AS producto, m.tipo,
+            m.cantidad, m.saldo_posterior AS saldoPosterior,
+            CASE m.referencia_tipo
+              WHEN 'VENTA' THEN CONCAT('Venta V-', COALESCE(v.numero, m.referencia_id))
+              WHEN 'RECEPCION' THEN CONCAT('Recepción #', m.referencia_id)
+              WHEN 'CONTEO' THEN CONCAT('Conteo #', m.referencia_id, IF(m.motivo IS NULL, '', CONCAT(' (', m.motivo, ')')))
+              WHEN 'TRASPASO' THEN COALESCE(m.motivo, 'Traspaso entre bodegas')
+              ELSE COALESCE(m.motivo, 'Movimiento manual')
+            END AS origen,
+            COALESCE(u.nombre, '—') AS usuario
+       FROM movimiento_inventario m
+       JOIN producto p ON p.id = m.producto_id
+       LEFT JOIN venta v ON m.referencia_tipo = 'VENTA' AND v.id = m.referencia_id
+       LEFT JOIN usuario u ON u.id = m.usuario_id
+      WHERE m.empresa_id = ?
+      ORDER BY m.fecha DESC, m.id DESC
+      LIMIT 500`,
+    [req.user.empresaId]
+  );
+  return success(res, rows);
+});
+
+router.get('/conteos/actual', ver, async (req, res) => {
+  const empresaId = req.user.empresaId;
+  // El último conteo que aún no se ha ajustado; si no hay, el stock actual de cada producto.
+  const [[conteo]] = await pool.execute(
+    `SELECT id FROM conteo_fisico WHERE empresa_id = ? AND estado IN ('ABIERTO', 'CERRADO')
+      ORDER BY fecha DESC, id DESC LIMIT 1`,
+    [empresaId]
+  );
+  if (conteo) {
+    const [rows] = await pool.execute(
+      `SELECT d.producto_id AS productoId, p.nombre AS producto,
+              d.cantidad_sistema AS cantidadSistema, d.cantidad_contada AS cantidadContada
+         FROM conteo_fisico_detalle d JOIN producto p ON p.id = d.producto_id
+        WHERE d.conteo_id = ? ORDER BY p.nombre`,
+      [conteo.id]
+    );
+    return success(res, rows.map((l) => ({ ...l, cantidadContada: l.cantidadContada ?? undefined })));
+  }
+  const [rows] = await pool.execute(
+    `SELECT p.id AS productoId, p.nombre AS producto, COALESCE(s.stock_total, 0) AS cantidadSistema
+       FROM producto p LEFT JOIN v_stock_total s ON s.producto_id = p.id
+      WHERE p.empresa_id = ? AND p.activo = 1 ORDER BY p.nombre`,
+    [empresaId]
+  );
+  return success(res, rows);
+});
+
+module.exports = router;

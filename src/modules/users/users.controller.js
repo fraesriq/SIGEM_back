@@ -6,7 +6,7 @@ async function getProfile(req, res) {
 }
 
 async function listUsers(req, res) {
-  return success(res, await usersService.listUsers());
+  return success(res, await usersService.listUsers(req.user.empresaId));
 }
 
 module.exports = { getProfile, listUsers };

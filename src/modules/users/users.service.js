@@ -10,8 +10,8 @@ async function getProfile(userId) {
   return user;
 }
 
-async function listUsers() {
-  return usersRepository.findAll();
+async function listUsers(empresaId) {
+  return usersRepository.findAll(empresaId);
 }
 
 module.exports = { getProfile, listUsers };

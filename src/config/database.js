@@ -9,7 +9,10 @@ const pool = mysql.createPool({
   database: database.name,
   connectionLimit: database.connectionLimit,
   waitForConnections: true,
-  queueLimit: 0
+  queueLimit: 0,
+  // DECIMAL como número y DATE/DATETIME como texto (evita corrimientos por zona horaria)
+  decimalNumbers: true,
+  dateStrings: true
 });
 
 module.exports = pool;
