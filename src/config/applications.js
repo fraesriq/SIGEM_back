@@ -3,6 +3,9 @@ function loadApplications(userSigningKey) {
   if (!secret || secret.length < 32 || secret === userSigningKey) {
     throw new Error('APPLICATION_JWT_SECRET debe tener al menos 32 caracteres y ser diferente de JWT_SECRET');
   }
+  const store = process.env.APPLICATION_CLIENT_STORE ?? 'env';
+  if (store === 'mysql') return { secret, store };
+  if (store !== 'env') throw new Error('APPLICATION_CLIENT_STORE debe ser env o mysql');
   let clients;
   try {
     clients = JSON.parse(process.env.APPLICATION_CLIENTS || '{}');
@@ -19,7 +22,7 @@ function loadApplications(userSigningKey) {
     }
     hashes.set(id, Buffer.from(digest, 'hex'));
   }
-  return { secret, hashes };
+  return { secret, store, hashes };
 }
 
 module.exports = loadApplications;

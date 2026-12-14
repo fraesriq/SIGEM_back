@@ -6,6 +6,7 @@ const jwt = require('jsonwebtoken');
 
 const secret = randomBytes(32).toString('hex');
 process.env.NODE_ENV = 'test';
+process.env.APPLICATION_CLIENT_STORE = 'env';
 process.env.JWT_SECRET = randomBytes(32).toString('hex');
 process.env.APPLICATION_JWT_SECRET = randomBytes(32).toString('hex');
 process.env.APPLICATION_CLIENTS = JSON.stringify({ portal: createHash('sha256').update(secret).digest('hex') });
@@ -63,6 +64,13 @@ test('login against usuario returns the shape the front expects', async t => {
   const claims = jwt.verify(data.token, process.env.JWT_SECRET);
   assert.equal(claims.id, 42);
   assert.equal(claims.empresaId, 1);
+  const wrongCredential = await post('/api/auth/register', {}, {
+    'X-Application-Token': data.token
+  });
+  assert.equal(wrongCredential.status, 401);
+  assert.deepEqual(await wrongCredential.json(), {
+    success: false, message: 'Token de aplicación inválido o ausente'
+  });
   assert.equal(calls.exitoso, 1);
   assert.deepEqual(calls.bitacora, ['LOGIN_FALLIDO', 'LOGIN']);
 
