@@ -1,10 +1,11 @@
 const express = require('express');
 const pool = require('../../config/database');
 const { authenticate } = require('../../middlewares/auth.middleware');
-const { requirePermiso } = require('../../middlewares/permission.middleware');
+const { requirePermiso, requirePermisoVigente } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
 const { ahoraChile } = require('../../utils/fechas');
 const workers = require('./workers.service');
+const configuracion = require('./configuracion-negocio.service');
 
 // Rutas montadas en /api: /usuarios, /roles-permisos, /bitacora, /parametros
 const router = express.Router();
@@ -81,5 +82,11 @@ router.get('/parametros', authenticate, requirePermiso('parametros:ver'), async 
   );
   return success(res, rows);
 });
+
+router.get('/configuracion-negocio', authenticate, requirePermisoVigente('parametros:ver','ADMIN'), async (req, res) =>
+  success(res, await configuracion.leer(req.user.empresaId)));
+
+router.put('/configuracion-negocio', authenticate, requirePermisoVigente('parametros:editar','ADMIN'), async (req, res) =>
+  success(res, await configuracion.guardar(req.user, req.body, req.ip)));
 
 module.exports = router;

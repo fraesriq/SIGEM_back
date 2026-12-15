@@ -1,6 +1,7 @@
 const pool = require('../config/database');
 const { failure } = require('../utils/response');
 const { requireCurrentUser } = require('./auth.middleware');
+const { findPermisos } = require('../modules/users/users.repository');
 
 // Permisos por rol ("modulo:accion"), cacheados un minuto para no consultar en cada request.
 const cache = new Map();
@@ -29,4 +30,13 @@ function requirePermiso(permiso) {
   }];
 }
 
-module.exports = { requirePermiso, permisosDeRol };
+// Las operaciones de gestión de T6 observan revocaciones en la siguiente petición.
+function requirePermisoVigente(permiso, rolExigido) {
+  return [requireCurrentUser, async (req, res, next) => {
+    if ((rolExigido && req.user.rol !== rolExigido) || !(await findPermisos(req.user.rolId)).includes(permiso))
+      return failure(res, 'No tienes permiso para esta acción', 403);
+    return next();
+  }];
+}
+
+module.exports = { requirePermiso, permisosDeRol, requirePermisoVigente };

@@ -1,29 +1,21 @@
 const express = require('express');
 const { z } = require('zod');
-const pool = require('../../config/database');
 const { authenticate } = require('../../middlewares/auth.middleware');
+const { requirePermisoVigente } = require('../../middlewares/permission.middleware');
 const validate = require('../../middlewares/validate.middleware');
 const { success, failure } = require('../../utils/response');
+const alertas = require('./alertas.service');
 
 const router = express.Router();
-router.use(authenticate);
+router.use(authenticate, requirePermisoVigente('inventario:ver'));
 
 router.get('/', async (req, res) => {
-  const [rows] = await pool.execute(
-    `SELECT id, tipo, mensaje, fecha_limite AS fechaLimite, leida
-       FROM alerta WHERE empresa_id = ?
-      ORDER BY leida, creada_en DESC, id DESC`,
-    [req.user.empresaId]
-  );
-  return success(res, rows.map((a) => ({ ...a, fechaLimite: a.fechaLimite || undefined, leida: Boolean(a.leida) })));
+  return success(res, await alertas.vigentes(req.user.empresaId));
 });
 
 router.patch('/:id/leida', validate(z.object({ params: z.object({ id: z.coerce.number().int().positive() }) })), async (req, res) => {
-  const [result] = await pool.execute(
-    'UPDATE alerta SET leida = 1 WHERE id = ? AND empresa_id = ?',
-    [req.validated.params.id, req.user.empresaId]
-  );
-  if (!result.affectedRows) return failure(res, 'Alerta no encontrada', 404);
+  if (!await alertas.marcarHistorica(req.user.empresaId, req.validated.params.id))
+    return failure(res, 'Alerta no encontrada', 404);
   return success(res, { ok: true });
 });
 

@@ -1,11 +1,12 @@
 const express = require('express');
 const pool = require('../../config/database');
 const { authenticate } = require('../../middlewares/auth.middleware');
-const { requirePermiso } = require('../../middlewares/permission.middleware');
+const { requirePermiso, requirePermisoVigente } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
 const { lineasPorPadre } = require('../../utils/lineas');
 const proveedores = require('./proveedores.service');
 const compras = require('./compra-directa.service');
+const pagos = require('./pago-proveedor.service');
 
 // Rutas montadas en /api: /ordenes-compra, /ordenes-compra/pendiente-recepcion, /cuentas-por-pagar
 const router = express.Router();
@@ -62,21 +63,10 @@ router.get('/ordenes-compra/pendiente-recepcion', ver, async (req, res) => {
   return success(res, { ...oc, lineas });
 });
 
-router.get('/cuentas-por-pagar', ver, async (req, res) => {
-  const [rows] = await pool.execute(
-    `SELECT cp.id, pr.razon_social AS proveedor,
-            COALESCE(CONCAT(IF(dt.tipo_documento IN (33, 34, 30, 32), 'F-', CONCAT(dt.tipo_documento, '-')), dt.folio),
-                     CONCAT('OC-', LPAD(oc.numero, 4, '0')), '—') AS documento,
-            cp.fecha_vencimiento AS vence, cp.saldo, cp.estado
-       FROM cuenta_por_pagar cp
-       JOIN proveedor pr ON pr.id = cp.proveedor_id
-       LEFT JOIN documento_tributario dt ON dt.id = cp.documento_id
-       LEFT JOIN orden_compra oc ON oc.id = cp.orden_compra_id
-      WHERE cp.empresa_id = ?
-      ORDER BY cp.estado IN ('PAGADA', 'ANULADA'), cp.fecha_vencimiento`,
-    [req.user.empresaId]
-  );
-  return success(res, rows);
-});
+router.get('/cuentas-por-pagar', authenticate, requirePermisoVigente('compras:ver'), async (req, res) =>
+  success(res, await pagos.listar(req.user.empresaId, req.query.proveedorId)));
+
+router.post('/cuentas-por-pagar/:id/pago', authenticate, requirePermisoVigente('compras:editar'), async (req, res) =>
+  success(res, await pagos.liquidar(req.user, req.params.id, req.body, req.ip)));
 
 module.exports = router;
