@@ -63,7 +63,7 @@ test('RF12: un conteo por producto; decimales, permisos y conflictos sin escritu
 
   const antesVenta = await leer();
   const venta = await request('POST', 'ventas', {
-    formaPago: 'CONTADO', medioPago: 'EFECTIVO', lineas: [{ productoId: 1, cantidad: 1 }]
+    formaPago: 'CONTADO', medioPago: 'EFECTIVO', recibido: 100000, lineas: [{ productoId: 1, cantidad: 1 }]
   }, adminA);
   assert.equal(venta.status, 201);
   assert.equal((await leer()).cantidadSistema, 1.1);

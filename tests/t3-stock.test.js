@@ -13,7 +13,7 @@ test('POS uses the tenant warehouse and consumes valid fractional lots in FEFO o
   await query('INSERT INTO stock_bodega(producto_id,bodega_id,cantidad) VALUES(1,8,1.3)');
   await query(`INSERT INTO lote(id,producto_id,bodega_id,codigo_lote,fecha_vencimiento,cantidad_actual)
     VALUES(1,1,8,'EXP','2000-01-01',1),(2,1,8,'NEW','2040-01-01',0.1),(3,1,8,'OLD','2039-01-01',0.2)`);
-  const sale = cantidad => request('POST','ventas',{formaPago:'CONTADO',medioPago:'EFECTIVO',lineas:[{productoId:1,cantidad}]},adminA);
+  const sale = cantidad => request('POST','ventas',{formaPago:'CONTADO',medioPago:'EFECTIVO',recibido:100000,lineas:[{productoId:1,cantidad}]},adminA);
   const result = await sale(0.3);
   assert.equal(result.status,201);
   assert.equal(result.body.data.total,30);
@@ -38,7 +38,7 @@ test('purchase and POS serialize opposite product orders; failed audits leave ev
     { productoId:2, cantidad:2, costoUnitario:80, lote:{ codigo:'M', vencimiento:'2099-09-30' } }
   ];
   const comprar = () => request('POST','compras',{confirmacionId:randomUUID(), proveedorId:1, condicionPago:'PAGADA',lineas},adminA);
-  const vender = () => request('POST','ventas',{formaPago:'CONTADO',medioPago:'EFECTIVO',
+  const vender = () => request('POST','ventas',{formaPago:'CONTADO',medioPago:'EFECTIVO',recibido:100000,
     lineas:[{productoId:2,cantidad:1},{productoId:1,cantidad:1}]},adminA);
   assert.equal((await comprar()).status,201);
   assert.deepEqual((await Promise.all([comprar(), vender()])).map(r=>r.status),[201,201]);

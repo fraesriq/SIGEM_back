@@ -66,20 +66,26 @@ router.get('/cuentas-por-cobrar', ver, async (req, res) => {
   })));
 });
 
-const nuevaVenta = z.object({
-  body: z.object({
-    clienteId: z.coerce.number().int().positive().optional(),
-    formaPago: z.enum(['CONTADO', 'CREDITO']),
-    medioPago: z.enum(['EFECTIVO', 'TARJETA', 'TRANSFERENCIA', 'OTRO']).optional(),
-    folioExterno: z.string().trim().max(30).optional(),
-    lineas: z.array(z.object({
-      productoId: z.coerce.number().int().positive(),
-      cantidad: z.coerce.number().positive().max(100000)
-    })).min(1).max(200)
-  })
+const camposCalculo = {
+  medioPago: z.enum(['EFECTIVO', 'TARJETA', 'TRANSFERENCIA']),
+  lineas: z.array(z.strictObject({
+    productoId: z.number().int().positive().max(4294967295),
+    cantidad: z.number().positive().max(100000)
+  })).min(1).max(200)
+};
+const pesos = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
+const nuevaVenta = z.object({ body: z.strictObject({
+  ...camposCalculo, formaPago: z.enum(['CONTADO']).optional(),
+  folioExterno: z.string().trim().max(30).optional(),
+  recibido: pesos.optional(), montoCobroEsperado: pesos.optional(), totalComercialEsperado: pesos.optional()
+}).refine(b => (b.medioPago === 'EFECTIVO') === (b.recibido !== undefined)) });
+const crear = [authenticate, requirePermiso('ventas:crear')];
+
+router.post('/ventas/calculo', crear, validate(z.object({ body: z.strictObject(camposCalculo) })), async (req, res) => {
+  return success(res, await ventasService.calcularVenta(req.user.empresaId, req.validated.body));
 });
 
-router.post('/ventas', authenticate, requirePermiso('ventas:crear'), validate(nuevaVenta), async (req, res) => {
+router.post('/ventas', crear, validate(nuevaVenta), async (req, res) => {
   const ctx = { empresaId: req.user.empresaId, usuarioId: req.user.id, ip: req.ip };
   const venta = await ventasService.enTransaccion((conn) => ventasService.crearVenta(conn, ctx, req.validated.body));
   return success(res, venta, 201);

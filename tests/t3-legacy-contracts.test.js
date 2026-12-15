@@ -38,7 +38,7 @@ test('RF12: stock distribuido no bloquea otros productos ni reemplaza el conteo 
 test('POS conserva sus mensajes; el DDL real no permite lotes sin fecha', options, async t => {
   const { query, request, adminA } = await catalogFixture(t);
   await query("INSERT INTO bodega(id,empresa_id,nombre) VALUES(1,1,'Principal')");
-  const sale = () => request('POST', 'ventas', {formaPago:'CONTADO',medioPago:'EFECTIVO',lineas:[{productoId:7,cantidad:1}]}, adminA);
+  const sale = () => request('POST', 'ventas', {formaPago:'CONTADO',medioPago:'EFECTIVO',recibido:100000,lineas:[{productoId:7,cantidad:1}]}, adminA);
   const missing = await sale();
   assert.deepEqual([missing.status, missing.body.error.message], [404,'El producto 7 no existe o está inactivo']);
   await query(`INSERT INTO producto(id,empresa_id,codigo,nombre,controla_vencimiento,precio_venta) VALUES(7,1,'L','Leche',1,100)`);
