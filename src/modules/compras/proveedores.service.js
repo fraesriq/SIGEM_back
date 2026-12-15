@@ -93,4 +93,4 @@ async function guardar(actor, body, ip, id = null) {
   }
 }
 
-module.exports = { listar, guardar };
+module.exports = { listar, guardar, normalizarRut };
