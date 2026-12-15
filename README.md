@@ -16,6 +16,21 @@ API REST construida con Node.js, Express y MySQL. Requiere Node.js 20 o superior
 
 El servidor escucha en `PORT` (3000 por defecto). Las rutas de negocio usan `/api`; el intercambio de credenciales usa `/oauth/token`.
 
+## Administración de trabajadores
+
+El maestro empresarial es `usuario`, no la tabla heredada `users`. El inicio de sesión utiliza correo y contraseña sin selector de empresa. Antes de habilitar las escrituras se requiere el [índice único global sobre el correo](database/migrations/003_usuario_email_global.md). La migración no selecciona ni elimina cuentas duplicadas. No ha sido aplicada en Railway.
+
+| Ruta bajo `/api` | Permiso | Contrato |
+|---|---|---|
+| `GET /usuarios` | `usuarios:ver` | Lista de trabajadores de la empresa autenticada, sin hashes ni contraseñas. |
+| `POST /usuarios` | `usuarios:crear` | `nombre`, `email`, `rol`, `password` inicial. Crea una cuenta activa; devuelve `201` con `{id}` en `data`. |
+| `PATCH /usuarios/:id` | `usuarios:editar` | Edita `nombre`, `email` o `rol`; devuelve `{ok:true}` en `data`. No cambia contraseñas. |
+| `PATCH /usuarios/:id` con `{"activo":false}` | `usuarios:eliminar` | Desactiva sin borrar. Combinar la desactivación con una edición exige ambos permisos. |
+
+Un correo ocupado devuelve `409` sin identificar otra cuenta ni empresa. Un trabajador fuera de la empresa del actor no se distingue de uno inexistente (`404`). La escritura y los eventos administrativos se confirman en la misma transacción. `GET /bitacora` conserva la consulta por empresa.
+
+**Prueba de integración local:** `tests/workers.test.js` requiere un MySQL desechable en loopback, el DDL de solo estructura en `../SIGEM-Pyme_schema.sql` y acceso para crear exclusivamente un esquema temporal nuevo. Con `T1_DB_USER`, `T1_DB_PASSWORD` y `T1_DB_PORT` inyectados en el proceso de prueba, ejecutar `T1_WORKERS_MYSQL=1 node --test tests/workers.test.js`. No usar credenciales de producción ni versionar el volcado.
+
 ## Autenticación de usuarios y plataformas
 
 | Operación | Credencial | Resultado |
@@ -69,14 +84,12 @@ Cada cambio y su evento en `platform_audit` se confirman en la misma transacció
 - `POST /api/auth/register`: comprueba la plataforma; no permite el alta pública.
 - `POST /api/auth/login`: inicia sesión y devuelve un token JWT.
 - `GET /api/users/me`: perfil del usuario autenticado.
-- `GET /api/users`: lista de usuarios autenticado.
-- `GET /api/products`: lista productos autenticado.
-- `GET /api/products/:id`: consulta un producto autenticado.
-- `POST /api/products`: crea un producto autenticado.
-- `PUT /api/products/:id`: actualiza un producto autenticado.
-- `DELETE /api/products/:id`: elimina un producto autenticado.
+- `GET /api/users`: lista solo los usuarios de la empresa de la sesión. Exige `usuarios:ver`; el perfil propio no requiere ese permiso.
+- `GET /api/dashboard`: devuelve solo los indicadores permitidos para el rol vigente. La serie semanal requiere `ventas:ver`; un grupo no autorizado se omite, no se devuelve con valores en cero.
 
-En esta base inicial, cualquier usuario autenticado puede administrar productos y consultar la lista de usuarios; agrega roles y permisos antes de exponer esas operaciones en producción.
+**Compatibilidad con `/api/products`.** La tabla heredada `products` no distingue empresas. Las rutas de lectura, creación, actualización y eliminación siguen montadas, pero responden `403` a sesiones empresariales válidas sin leer ni modificar el catálogo. Un token de plataforma no es una sesión de usuario (`401`). El inventario de consumidores solo identificó documentación y pruebas heredadas, no llamadas desde el frontend de SIGEM. Los clientes externos que dependan del catálogo global ya no podrán usarlo.
+
+**Límite de esta revisión.** Las rutas con permisos, el perfil y el panel comprueban que el trabajador siga activo en la empresa del token. `/api/alertas` conserva su control anterior: filtra por la empresa del token, pero no vuelve a comprobar la cuenta. El cierre de sesión sigue siendo local al cliente; no revoca copias del JWT.
 
 ## Estructura
 

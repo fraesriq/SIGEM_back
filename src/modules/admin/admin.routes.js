@@ -4,10 +4,24 @@ const { authenticate } = require('../../middlewares/auth.middleware');
 const { requirePermiso } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
 const { ahoraChile } = require('../../utils/fechas');
+const workers = require('./workers.service');
 
 // Rutas montadas en /api: /usuarios, /roles-permisos, /bitacora, /parametros
 const router = express.Router();
 const verUsuarios = [authenticate, requirePermiso('usuarios:ver')];
+
+router.post('/usuarios', authenticate, requirePermiso('usuarios:crear'), async (req, res) =>
+  success(res, await workers.crear(req.user, req.body, req.ip), 201));
+
+function exigirSi(condicion, permiso) {
+  const comprobar = express.Router().use(requirePermiso(permiso));
+  return (req, res, next) => condicion(req.body ?? {}) ? comprobar(req, res, next) : next();
+}
+
+router.patch('/usuarios/:id', authenticate,
+  exigirSi(body => body.activo !== false || Object.keys(body).some(k => k !== 'activo'), 'usuarios:editar'),
+  exigirSi(body => body.activo === false, 'usuarios:eliminar'),
+  async (req, res) => success(res, await workers.editar(req.user, req.params.id, req.body, req.ip)));
 
 router.get('/usuarios', verUsuarios, async (req, res) => {
   const [rows] = await pool.execute(

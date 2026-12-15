@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const { jwt: jwtConfig } = require('../config/env');
 const { failure } = require('../utils/response');
+const users = require('../modules/users/users.repository');
 
 function authenticate(req, res, next) {
   const authorization = req.get('authorization');
@@ -18,4 +19,15 @@ function authenticate(req, res, next) {
   }
 }
 
-module.exports = { authenticate };
+async function requireCurrentUser(req, res, next) {
+  const { id, empresaId } = req.user;
+  const user = id && empresaId ? await users.findById(id, empresaId) : null;
+  if (!user?.activo || !user.rol || user.empresaId !== empresaId || user.id !== id) {
+    return failure(res, 'La sesión no es válida; vuelve a iniciar sesión', 401);
+  }
+  const { passwordHash, ...profile } = user;
+  req.user = profile;
+  return next();
+}
+
+module.exports = { authenticate, requireCurrentUser };

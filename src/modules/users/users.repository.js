@@ -16,14 +16,14 @@ const SELECT_USUARIO = `
 async function findByEmailWithPassword(email) {
   const [rows] = await pool.execute(
     `${SELECT_USUARIO.replace('u.id,', 'u.id, u.password_hash AS passwordHash,')}
-      WHERE u.email = ? LIMIT 1`,
+      WHERE u.email = ? LIMIT 2`,
     [ahoraChile(), email]
   );
-  return rows[0] || null;
+  return rows.length === 1 ? rows[0] : null;
 }
 
-async function findById(id) {
-  const [rows] = await pool.execute(`${SELECT_USUARIO} WHERE u.id = ? LIMIT 1`, [ahoraChile(), id]);
+async function findById(id, empresaId) {
+  const [rows] = await pool.execute(`${SELECT_USUARIO} WHERE u.id = ? AND u.empresa_id = ? LIMIT 1`, [ahoraChile(), id, empresaId]);
   return rows[0] || null;
 }
 

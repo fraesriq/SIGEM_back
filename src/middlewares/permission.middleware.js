@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 const { failure } = require('../utils/response');
+const { requireCurrentUser } = require('./auth.middleware');
 
 // Permisos por rol ("modulo:accion"), cacheados un minuto para no consultar en cada request.
 const cache = new Map();
@@ -21,14 +22,11 @@ async function permisosDeRol(rolCodigo) {
 
 /** Exige que el usuario autenticado tenga el permiso indicado (ej. "ventas:ver"). */
 function requirePermiso(permiso) {
-  return async (req, res, next) => {
-    if (!req.user?.empresaId || !req.user?.rol) {
-      return failure(res, 'La sesión no es válida; vuelve a iniciar sesión', 401);
-    }
+  return [requireCurrentUser, async (req, res, next) => {
     const permisos = await permisosDeRol(req.user.rol);
     if (!permisos.has(permiso)) return failure(res, 'No tienes permiso para esta acción', 403);
     return next();
-  };
+  }];
 }
 
-module.exports = { requirePermiso };
+module.exports = { requirePermiso, permisosDeRol };
