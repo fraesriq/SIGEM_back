@@ -4,10 +4,20 @@ const { authenticate } = require('../../middlewares/auth.middleware');
 const { requirePermiso } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
 const { lineasPorPadre } = require('../../utils/lineas');
+const proveedores = require('./proveedores.service');
 
 // Rutas montadas en /api: /ordenes-compra, /ordenes-compra/pendiente-recepcion, /cuentas-por-pagar
 const router = express.Router();
 const ver = [authenticate, requirePermiso('compras:ver')];
+
+router.get('/proveedores', ver, async (req, res) =>
+  success(res, await proveedores.listar(req.user.empresaId)));
+
+router.post('/proveedores', authenticate, requirePermiso('compras:crear'), async (req, res) =>
+  success(res, await proveedores.guardar(req.user, req.body, req.ip), 201));
+
+router.patch('/proveedores/:id', authenticate, requirePermiso('compras:editar'), async (req, res) =>
+  success(res, await proveedores.guardar(req.user, req.body, req.ip, req.params.id)));
 
 router.get('/ordenes-compra', ver, async (req, res) => {
   const [rows] = await pool.execute(

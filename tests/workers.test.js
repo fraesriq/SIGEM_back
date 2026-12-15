@@ -2,72 +2,14 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const { randomBytes, randomUUID } = require('node:crypto');
-const { once } = require('node:events');
-const mysql = require('mysql2/promise');
+const { openFixture } = require('../test-support/disposable-mysql');
 const bcrypt = require('bcryptjs');
 
 // No configurable host, dump, schema, or SQL batch. Never load a .env file.
 test('worker administration on the disposable loopback MySQL daemon', {
   skip: process.env.T1_WORKERS_MYSQL !== '1'
 }, async t => {
-  const password = process.env.T1_DB_PASSWORD;
-  assert.ok(password && process.env.T1_DB_USER, 'Explicit disposable MySQL credentials required');
-  const schema = `t1_workers_${randomUUID().replaceAll('-', '')}`;
-  const port = Number(process.env.T1_DB_PORT);
-  assert.ok(Number.isInteger(port) && port > 0 && port <= 65535, 'Explicit disposable MySQL port required');
-  const config = { host: '127.0.0.1', port, user: process.env.T1_DB_USER, password };
-  const db = await mysql.createConnection(config);
-  let created = false;
-  let server, pool;
-  t.after(async () => {
-    try {
-      if (server) await new Promise(resolve => server.close(resolve));
-      if (pool) await pool.end();
-    } finally {
-      try {
-        if (created) await db.query(`DROP DATABASE \`${schema}\``);
-      } finally { await db.end(); }
-    }
-  });
-  await db.query(`CREATE DATABASE \`${schema}\``);
-  created = true;
-  await db.query(`USE \`${schema}\``);
-  const query = async (sql, args = []) => (await db.execute(sql, args))[0];
-  assert.equal((await query('SELECT DATABASE() AS db'))[0].db, schema);
-  const dump = readFileSync(join(__dirname, '../../SIGEM-Pyme_schema.sql'), 'utf8');
-  // The dump is alphabetical, not in dependency order. Import only unqualified structural DDL.
-  await db.query('SET SESSION FOREIGN_KEY_CHECKS=0');
-  try {
-    for (const [ddl] of dump.matchAll(/^CREATE TABLE `[a-z_]+` \(\r?\n[\s\S]*?^\) ENGINE=InnoDB[^;\n]*;/gm)) {
-      await db.query(ddl);
-    }
-  } finally {
-    await db.query('SET SESSION FOREIGN_KEY_CHECKS=1');
-  }
-  await db.query('SET NAMES utf8mb4 COLLATE utf8mb4_0900_ai_ci');
-  const views = [...dump.matchAll(/^\/\*!50001 CREATE ALGORITHM=UNDEFINED \*\/\r?\n\/\*!50013 DEFINER=`root`@`%` SQL SECURITY DEFINER \*\/\r?\n\/\*!50001 VIEW `([a-z_]+)` AS select [^;\n]+ \*\/;/gm)];
-  assert.deepEqual(views.map(v => v[1]).sort(), ['v_conciliacion_rcv', 'v_margen_venta', 'v_resumen_cuentas', 'v_stock_total']);
-  for (const [ddl] of views) {
-    await db.query(ddl.replace('DEFINER=`root`@`%`', 'DEFINER=CURRENT_USER'));
-  }
-  Object.assign(process.env, {
-    NODE_ENV: 'test', DB_HOST: config.host, DB_PORT: String(config.port),
-    DB_USER: config.user, DB_PASSWORD: password, DB_NAME: schema,
-    JWT_SECRET: randomBytes(32).toString('hex'), APPLICATION_JWT_SECRET: randomBytes(32).toString('hex'),
-    APPLICATION_CLIENT_STORE: 'env', APPLICATION_CLIENTS: '{}'
-  });
-  t.mock.method(require('dotenv'), 'config', () => ({}));
-  pool = require('../src/config/database');
-  server = require('../src/app').listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  const request = async (method, path, body, token) => {
-    const res = await fetch(`http://127.0.0.1:${server.address().port}/api/${path}`, {
-      method, headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
-      body: JSON.stringify(body)
-    });
-    return { status: res.status, body: await res.json() };
-  };
+  const { db, query, request } = await openFixture(t);
   await query("INSERT INTO empresa (id,rut,razon_social) VALUES (1,'1-1','Alpha'),(2,'2-2','Beta')");
   await query("INSERT INTO rol (id,codigo,nombre) VALUES (1,'ADMIN','Admin'),(2,'BODEGA','Bodega'),(3,'EXTRA','Extra')");
   await query("INSERT INTO permiso (id,modulo,accion) VALUES (1,'usuarios','ver'),(2,'usuarios','crear'),(3,'usuarios','editar'),(4,'usuarios','eliminar')");

@@ -3,28 +3,43 @@ const pool = require('../../config/database');
 const { authenticate } = require('../../middlewares/auth.middleware');
 const { requirePermiso } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
+const productos = require('./productos.service');
 
 // Rutas montadas en /api: /productos, /inventario/kardex, /conteos/actual
 const router = express.Router();
 const ver = [authenticate, requirePermiso('inventario:ver')];
 
+router.get('/categorias', ver, async (req, res) => {
+  const [rows] = await pool.execute('SELECT id, nombre FROM categoria WHERE empresa_id=? ORDER BY nombre', [req.user.empresaId]);
+  return success(res, rows);
+});
+
+router.post('/productos', authenticate, requirePermiso('inventario:crear'), async (req, res) =>
+  success(res, await productos.crear(req.user, req.body, req.ip), 201));
+router.patch('/productos/:id', authenticate, requirePermiso('inventario:editar'), async (req, res) =>
+  success(res, await productos.editar(req.user, req.params.id, req.body, req.ip)));
+
 router.get('/productos', ver, async (req, res) => {
   const [rows] = await pool.execute(
     `SELECT p.id, p.codigo, p.codigo_barras AS codigoBarras, p.nombre, COALESCE(c.nombre, 'Sin categoría') AS categoria,
             p.unidad_medida AS unidad, p.costo_promedio AS costoPromedio, p.precio_venta AS precioVenta,
-            COALESCE(s.stock_total, 0) AS stock, p.stock_minimo AS stockMinimo, p.stock_maximo AS stockMaximo,
-            (SELECT MIN(l.fecha_vencimiento) FROM lote l
+            c.id AS categoriaId, p.controla_vencimiento AS controlaVencimiento,
+            COALESCE((SELECT SUM(s.cantidad) FROM stock_bodega s
+                       JOIN bodega b ON b.id=s.bodega_id AND b.empresa_id=p.empresa_id
+                      WHERE s.producto_id=p.id AND p.activo=1), 0) AS stock,
+            p.stock_minimo AS stockMinimo, p.stock_maximo AS stockMaximo,
+            (SELECT MIN(l.fecha_vencimiento) FROM lote l JOIN bodega b ON b.id=l.bodega_id AND b.empresa_id=p.empresa_id
               WHERE l.producto_id = p.id AND l.cantidad_actual > 0 AND l.fecha_vencimiento IS NOT NULL) AS vencimiento,
             p.activo
        FROM producto p
-       LEFT JOIN categoria c ON c.id = p.categoria_id
-       LEFT JOIN v_stock_total s ON s.producto_id = p.id AND s.empresa_id = p.empresa_id
+        LEFT JOIN categoria c ON c.id = p.categoria_id AND c.empresa_id=p.empresa_id
       WHERE p.empresa_id = ?
       ORDER BY p.nombre`,
     [req.user.empresaId]
   );
   return success(res, rows.map((p) => ({
     ...p,
+    controlaVencimiento: Boolean(p.controlaVencimiento),
     codigoBarras: p.codigoBarras || undefined,
     stockMaximo: p.stockMaximo ?? undefined,
     vencimiento: p.vencimiento || undefined,
