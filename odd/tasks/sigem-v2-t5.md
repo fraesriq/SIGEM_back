@@ -1,12 +1,12 @@
 # SIGEM-Pyme v2.0 — T5
-Import and compare external tax documents locally. Backend `develop` b6b7744; frontend `Develop` f44b274. Three hours; local-only, no T5 commit. Runners: Node/MySQL, frontend typecheck/Vitest/build, Chrome.
+Import and compare external tax documents locally. Backend `develop` 6125e98; frontend `Develop` 50cf044. Three hours; local only. L10 authorized XML commits only. Runners: Node/MySQL, frontend typecheck/Vitest/build, Chrome.
 Strategy: ask-on-risk for any future delivery. Initial estimate 800–1,400 authored lines depending on approved formats; not an acceptance gate.
 
 ## Specs
 - S1 — “No crees tablas redundantes ni reemplaces la vista de conciliación sin comprobar primero sus capacidades y limitaciones.” Verify the existing schema, model, routes, forms, and documented profiles.
-- S2 — “No inventes encabezados y luego declares compatibilidad con archivos reales del SII.” Prove XML and CSV profiles locally. “Si no existen archivos representativos suficientes, identifica expresamente la limitación y solicita únicamente las muestras imprescindibles.”
+- S2 — “No inventes encabezados y luego declares compatibilidad con archivos reales del SII.” L10 authorizes a documented provisional academic CSV, semicolon, UTF-8 ± BOM, both books and two downloadable templates. Real export compatibility remains unverified.
 - S3 — RF-19: “Conservar el archivo XML original.” “Conserva los importes informados por el documento.” Verify original download bytes, details and amounts.
-- S4 — RF-20: “Mantener aislamiento por empresa y período.” Test two accredited books, syntax, row errors, repeated uploads and reported counts.
+- S4 — RF-20: “Mantener aislamiento por empresa y período.” Test both provisional books, syntax, row errors, repeated uploads and reported counts (L10).
 - S5 — RF-21: “Dos emisores diferentes pueden utilizar el mismo folio.” “Informa el conflicto y conserva la trazabilidad.” Enforce identity, RUT, dates and amount validation, no silent replacement.
 - S6 — “Deshabilitar entidades externas y resolución de recursos remotos.” Bound input, parse without external resources, require effective authorization; persist audit and results atomically.
 - S7 — RF-22: “Identificar documentos faltantes en cualquiera de los dos conjuntos.” Use company, book, type, issuer/counterparty and folio, compare stored amounts. Do not match aggregate and individual records or alter inputs.
@@ -16,11 +16,12 @@ Strategy: ask-on-risk for any future delivery. Initial estimate 800–1,400 auth
 - S11 — “No realizar commits de T5 sin autorización.” Preserve the restrictions in L1; no remote operations, T6, RF-24/25/26 or native receipt fabrication.
 
 ## Tasks
-- O1 — S1/S2/S11, model mapped, XML profile approved. Only RCV profile evidence outstanding. No commit.
-- O2 — S2/S3/S5/S6/S8/S9: XML reader/validation and repository lookup delegated concurrently on disjoint surfaces. Parent implemented intake, transactions and UI. Functional, Chrome and independent checks complete for XML. No commit.
-- O3 — S2/S4/S5/S6/S9, CSV import and tests. Pending format evidence. No commit.
-- O4 — S5/S6/S7/S8: XML validations, permissions, original download and detail verified. Reconciliation across imported RCV rows awaits accredited detail formats. No commit.
-- O5 — S3–S11: XML frontend integrated and tested in Chrome. XML independent verification complete, including the period correction. CSV journeys and final cross-format verification pending. No commit.
+- O1 — S1/S2/S11, model mapped and reused. Public evidence and prototype-only rules documented separately. Real SII export compatibility pending.
+- O2 — S2/S3/S5/S6/S8/S9: XML import and repository verified and committed in both repositories (L11).
+- O3 — S2/S4/S5/S6/S9: provisional import, row validation, duplicates, rollback and audit verified with synthetic data. Parser delegated; storage/API inline. No RCV commit.
+- O4 — S5/S6/S7/S8: provisional comparison delegated, MySQL/HTTP verified, original XML and historical read unchanged.
+- O5 — S3–S11: UI and Chrome integration inline; XML evidence in L6–L9, CSV evidence below. No publication.
+  Final disposition: local academic profile verified, independent 415 recheck passed (all four forms). Real SII purchase and sales detail compatibility is not accredited. Await explicit authorization; no RCV commit, push, deployment or T6.
 
 ## Log
 L1 — Original request:
@@ -489,3 +490,134 @@ L7 — New Chrome profile, compiled UI, loopback API and synthetic `CONTADOR`: 2
 L8 — The independent review identified an ignored explicit XML period. Observed RED: a November selection for a December document returned 201; corrected XML contract rejects any explicit `periodo` with 400 and instructions. No hash reservation or invoice is created, and omitting the field succeeds. Also verified that a second uploaded file is rejected and non-multipart requests do not reach the JSON decoder. An unused external entity declaration with an inert URN was rejected by the DTD policy; no resources were accessed. Included 11 independent synthetic reader probes. Final tests: real backend **81/81, zero skipped**; frontend **21/21**, typecheck/build OK. Reran the full XML Chrome journey, physical download, SQL readback and 12 differential reads on a new schema after the backend correction, matching L7.
 
 L9 — Final independent recheck closed S5 (5/5 targeted multipart probes). XML portions of S1–S3/S5/S6/S8–S11 verified; S4, S7 and CSV portions of shared specs remain pending authentic de-identified purchase/sales detail exports. Locally ready XML slice, not a finished T5. Risk items 1/2/4/5; high native assessment, RDD disabled, no receipt. No T5 staging, commits, remote work, migration or T6. T4-compatible inventory fingerprint algorithm excluding this logbook: Backend `c4c9de220cf72d616c3412cba93469f45d82e1b95d4a83e5822737f1a7d0a5a4`, Frontend `32319031bc194fb093e8b4dfaeb9bb273b63ac4f782e3dde1980df64b6928971`.
+
+L10 — User instruction:
+
+# SIGEM-Pyme v2.0 — Cierre del bloque XML y continuación de T5
+
+Acepto los resultados funcionales y técnicos del bloque XML.
+
+Autorizo realizar los commits locales de este bloque en ambos repositorios, sin push.
+
+Verifica las huellas de los candidatos, incluye exclusivamente los archivos correspondientes y conserva la evidencia de validación.
+
+No declares T5 completamente cerrada.
+
+## Continuación: RCV y conciliación
+
+Para evitar detener el desarrollo del prototipo académico, autorizo implementar un perfil CSV provisional basado en documentación pública y datos sintéticos.
+
+Referencias públicas:
+
+https://ivexa.cl/docs/referencia/cuadrar-recibidos/
+
+https://www.sii.cl/preguntas_frecuentes/factura_electronica/001_003_7006.htm
+
+https://archivodte.cl/blog/libro-de-compras-sii-rcv
+
+## Decisiones de alcance
+
+- Importación CSV de compras y ventas.
+- Separador punto y coma para el perfil inicial.
+- UTF-8 con y sin BOM como formato interno admitido.
+- Facturas electrónicas tipo 33 como perfil inicial de conciliación individual.
+- Validación de RUT, tipo documental, folio, fecha e importes.
+- Prevención de duplicados.
+- Registro de errores por fila.
+- Conciliación básica por período e identidad documental.
+- Detección de coincidencias, diferencias y faltantes.
+- No conciliar registros agregados como documentos individuales.
+
+Documenta expresamente cuáles campos están respaldados por las referencias públicas y cuáles corresponden al perfil provisional del prototipo.
+
+Genera dos plantillas CSV descargables desde la interfaz, una de compras y otra de ventas, para facilitar la utilización del sistema.
+
+Genera fixtures sintéticos que permitan acreditar todos los escenarios de importación y conciliación.
+
+No presentes estas plantillas como exportaciones oficiales del SII.
+
+La compatibilidad directa con archivos reales del SII deberá verificarse posteriormente cuando se disponga de muestras representativas.
+
+## Validación
+
+Completa las pruebas de importación CSV, duplicados, errores, conciliación, permisos, aislamiento empresarial y auditoría.
+
+Verifica mediante Chrome, API y MySQL local:
+
+- Importación de compras.
+- Importación de ventas.
+- Documentos coincidentes.
+- Diferencias de montos.
+- Documentos faltantes en ambos conjuntos.
+- Reimportación sin duplicados.
+- Rechazo de archivos inválidos.
+- Persistencia después de recargar.
+- Ausencia de modificaciones en inventario y operaciones comerciales.
+
+## Restricciones
+
+- Mantener ODD vigente.
+- No utilizar SDD.
+- No consultar Railway.
+- No acceder a cuentas tributarias.
+- No utilizar datos personales reales.
+- No modificar .env.
+- No realizar migraciones remotas.
+- No realizar push ni despliegues.
+- No implementar RF-24 ni RF-25.
+- No iniciar T6.
+- No fabricar receipts.
+
+## Entregable
+
+Informa los commits locales del bloque XML, resultados de importación CSV, conciliación, pruebas y validación mediante Chrome.
+
+Distingue expresamente:
+
+- Cumplimiento funcional del perfil provisional.
+- Compatibilidad acreditada con exportaciones reales del SII.
+- Limitaciones pendientes.
+
+Finaliza el desarrollo local de T5 y espera autorización.
+
+L11 — Verified XML inventories and logbook, committed locally: backend `6125e98ab4dbce7db0efa67b8967bb7fd8839ac0`; frontend `50cf0440c2fdaefff8c6f637710cfa055cb6639f`. New-profile implementation only; no SII account, direct download, upload template, commercial write or further commit authorized. O4 live reconciliation and O5 integration/Chrome reopened for provisional evidence.
+
+L12 — RCV provisional contract: separate templates and strict UTF-8 ± BOM reader (csv-parse@6.1.0 from local cache), documented purchase fields and sources in `docs/perfil-rcv-provisional.md`. Existing DDL only. Import/API/UI tests observed RED before implementation. Row-level errors, month selection, concurrent replay, cross-file conflict, exact folio and decimal handling, both books, aggregate exclusion, tenant separation, audit failure rollback tested. A failed first selection of period does not block a subsequent correct upload of the very same bytes. A changed receiver on an existing sales folio does not create a new record. A foreign aggregate does not contribute to the authenticated company's summary.
+
+L13 — Integrated check: backend **96/96**, none skipped, MySQL 8 disposable on loopback, DDL and migrations 001–004. Frontend **24/24**, typecheck and production build pass in a source copy without environment files (external output directory and bundle size warnings). Eleven differential HTTP checks against committed XML baseline produced matching status/body, including legacy reconciliation and XML upload failures. `git diff --check` clean in both trees. No staging or RCV commits.
+
+L14 — Actual Chrome on compiled UI, isolated fresh profile, synthetic CONTADOR. Downloaded both CSV templates and compared their bytes to the expected templates. Created four XML baselines via API. Purchases: 5 input rows, 3 inserted, 1 invalid RUT, 1 aggregate explicitly excluded. Same purchase file again: 3 repeated, zero additional rows. Sales: 2/2 inserted. Invalid header: whole file rejected. Actual POST statuses 201/200/201/200. After reload Chrome and independent HTTP read agreed: 2 matching documents (8101, 9101); 1 amount mismatch (8102: RCV 126.00 vs XML 125.50); 2 no XML (8103, 9102); 1 no RCV (8104). One aggregate counted outside the six individual results. SQL: 5 RCV records, 4 unchanged XML documents, 4 RCV audit events for accountant. All rows of eight commerce/inventory tables identical before and after, including existing stock and lot of 7.250. No tax account or real personal data used.
+
+L15 — Candidate inventories (same fingerprint method as L9; excludes this logbook and unrelated local files): SIGEM_back: 15 paths, `10e67a09ee800794d82715ac7b4f29dad672ddd13747266fc2df3ebb28c2afec`, SIGEM_front: 6 paths, `dc062ae86966510555f3b801bacf9599b4fb841b7b64cfe1e9fdce713c0ed3a0`. No receipt; RDD disabled in both repositories.
+
+L16 — Independent verification reproduced a 415 diagnostic regression for the accepted XML endpoint with trailing slash or case variations. Real HTTP regression test failed first (`CSV` vs `XML`), then passed with the message bound to the registered format rather than the spelling of the incoming URL. Final backend **97/97, zero skipped**; frontend remained unchanged (**24/24**, typecheck/build). Repeated the complete Chrome/API/SQL L14 journey against a fresh schema after correction, including both template downloads and all four upload responses; eleven baseline differential checks again matched. Local MySQL, API and UI stopped. Superseding candidate hashes, same algorithm as L9: SIGEM_back (16 paths) `2a12b18e71e35f7914bd4fb4efd3968bd05a40c334ee0dbbe809301e26500276`, SIGEM_front (6 paths) `dc062ae86966510555f3b801bacf9599b4fb841b7b64cfe1e9fdce713c0ed3a0`.
+
+L17 — Cierre funcional local de T5 autorizado para el perfil académico provisional de SIGEM. Las exportaciones reales del SII no están acreditadas. La conciliación individual solo incluye facturas tipo 33 y compara el total declarado: no coteja por separado neto, exento e IVA ni resuelve automáticamente discrepancias. RDD estaba desactivado, sin receipt nativo. Las huellas aprobadas L16 y el contenido anterior de la bitácora se comprobaron antes de preparar los commits; se excluyeron datos y configuraciones locales.
+
+Inventario de cierre verificado:
+
+SIGEM_back:
+- `docs/conciliacion-provisional.md`
+- `docs/importacion-xml.md`
+- `docs/perfil-rcv-provisional.md`
+- `odd/tasks/sigem-v2-t5.md`
+- `package-lock.json`
+- `package.json`
+- `src/modules/documentos/comparacion-rcv.routes.js`
+- `src/modules/documentos/importacion-rcv.service.js`
+- `src/modules/documentos/importacion.routes.js`
+- `src/modules/documentos/perfil-rcv.js`
+- `src/routes/index.js`
+- `test-support/rcv-sintetico.js`
+- `tests/t5-comparacion.test.js`
+- `tests/t5-contrato-carga.test.js`
+- `tests/t5-perfil-rcv.test.js`
+- `tests/t5-rcv-import.test.js`
+
+SIGEM_front:
+- `src/modules/documents/components/ComparacionRcv.tsx`
+- `src/modules/documents/components/ImportWizard.tsx`
+- `src/modules/documents/pages/DocumentsPage.tsx`
+- `src/modules/documents/services/documents.service.ts`
+- `src/modules/documents/types/documents.types.ts`
+- `tests/rcv.test.ts`

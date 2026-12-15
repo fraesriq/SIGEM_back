@@ -9,6 +9,7 @@ const ventasRoutes = require('../modules/ventas/ventas.routes');
 const resumenCobrosRoutes = require('../modules/ventas/resumen-cobros.routes');
 const comprasRoutes = require('../modules/compras/compras.routes');
 const documentosRoutes = require('../modules/documentos/documentos.routes');
+const comparacionRcvRoutes = require('../modules/documentos/comparacion-rcv.routes');
 const adminRoutes = require('../modules/admin/admin.routes');
 const { success } = require('../utils/response');
 
@@ -27,6 +28,7 @@ router.use(ventasRoutes);
 router.use(resumenCobrosRoutes);
 router.use(comprasRoutes);
 router.use(documentosRoutes);
+router.use(comparacionRcvRoutes);
 router.use(adminRoutes);
 
 module.exports = router;
