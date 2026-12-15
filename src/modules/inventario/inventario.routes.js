@@ -4,6 +4,7 @@ const { authenticate } = require('../../middlewares/auth.middleware');
 const { requirePermiso } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
 const productos = require('./productos.service');
+const ajustes = require('./ajustes.service');
 
 // Rutas montadas en /api: /productos, /inventario/kardex, /conteos/actual
 const router = express.Router();
@@ -60,9 +61,10 @@ router.get('/inventario/kardex', ver, async (req, res) => {
             END AS origen,
             COALESCE(u.nombre, '—') AS usuario
        FROM movimiento_inventario m
-       JOIN producto p ON p.id = m.producto_id
-       LEFT JOIN venta v ON m.referencia_tipo = 'VENTA' AND v.id = m.referencia_id
-       LEFT JOIN usuario u ON u.id = m.usuario_id
+       JOIN producto p ON p.id = m.producto_id AND p.empresa_id = m.empresa_id
+       JOIN bodega b ON b.id = m.bodega_id AND b.empresa_id = m.empresa_id
+       LEFT JOIN venta v ON m.referencia_tipo = 'VENTA' AND v.id = m.referencia_id AND v.empresa_id = m.empresa_id
+       LEFT JOIN usuario u ON u.id = m.usuario_id AND u.empresa_id = m.empresa_id
       WHERE m.empresa_id = ?
       ORDER BY m.fecha DESC, m.id DESC
       LIMIT 500`,
@@ -71,31 +73,28 @@ router.get('/inventario/kardex', ver, async (req, res) => {
   return success(res, rows);
 });
 
+// Consulta histórica de T2. Un conteo anterior no es una lectura válida para confirmar un ajuste nuevo.
 router.get('/conteos/actual', ver, async (req, res) => {
   const empresaId = req.user.empresaId;
-  // El último conteo que aún no se ha ajustado; si no hay, el stock actual de cada producto.
-  const [[conteo]] = await pool.execute(
-    `SELECT id FROM conteo_fisico WHERE empresa_id = ? AND estado IN ('ABIERTO', 'CERRADO')
-      ORDER BY fecha DESC, id DESC LIMIT 1`,
-    [empresaId]
-  );
+  const [[conteo]] = await pool.execute(`SELECT cf.id FROM conteo_fisico cf
+    JOIN bodega b ON b.id=cf.bodega_id AND b.empresa_id=cf.empresa_id
+    WHERE cf.empresa_id=? AND cf.estado IN ('ABIERTO','CERRADO') ORDER BY cf.fecha DESC,cf.id DESC LIMIT 1`, [empresaId]);
   if (conteo) {
-    const [rows] = await pool.execute(
-      `SELECT d.producto_id AS productoId, p.nombre AS producto,
-              d.cantidad_sistema AS cantidadSistema, d.cantidad_contada AS cantidadContada
-         FROM conteo_fisico_detalle d JOIN producto p ON p.id = d.producto_id
-        WHERE d.conteo_id = ? ORDER BY p.nombre`,
-      [conteo.id]
-    );
-    return success(res, rows.map((l) => ({ ...l, cantidadContada: l.cantidadContada ?? undefined })));
+    const [rows] = await pool.execute(`SELECT p.id AS productoId,p.nombre AS producto,
+      d.cantidad_sistema AS cantidadSistema,d.cantidad_contada AS cantidadContada
+      FROM conteo_fisico_detalle d JOIN producto p ON p.id=d.producto_id AND p.empresa_id=?
+      WHERE d.conteo_id=? ORDER BY p.nombre`, [empresaId, conteo.id]);
+    return success(res, rows.map(l => ({ ...l, cantidadContada: l.cantidadContada ?? undefined })));
   }
-  const [rows] = await pool.execute(
-    `SELECT p.id AS productoId, p.nombre AS producto, COALESCE(s.stock_total, 0) AS cantidadSistema
-       FROM producto p LEFT JOIN v_stock_total s ON s.producto_id = p.id
-      WHERE p.empresa_id = ? AND p.activo = 1 ORDER BY p.nombre`,
-    [empresaId]
-  );
+  const [rows] = await pool.execute(`SELECT p.id AS productoId,p.nombre AS producto,
+    COALESCE((SELECT SUM(s.cantidad) FROM stock_bodega s JOIN bodega b ON b.id=s.bodega_id
+      WHERE s.producto_id=p.id AND b.empresa_id=p.empresa_id),0) AS cantidadSistema
+    FROM producto p WHERE p.empresa_id=? AND p.activo=1 ORDER BY p.nombre`, [empresaId]);
   return success(res, rows);
 });
+router.get('/conteos/disponibles', ver, async (req, res) =>
+  success(res, await ajustes.actual(req.user.empresaId)));
+router.post('/conteos/ajustar', authenticate, requirePermiso('inventario:editar'), async (req, res) =>
+  success(res, await ajustes.ajustar(req.user, req.body, req.ip), 201));
 
 module.exports = router;

@@ -5,10 +5,17 @@ const { requirePermiso } = require('../../middlewares/permission.middleware');
 const { success } = require('../../utils/response');
 const { lineasPorPadre } = require('../../utils/lineas');
 const proveedores = require('./proveedores.service');
+const compras = require('./compra-directa.service');
 
 // Rutas montadas en /api: /ordenes-compra, /ordenes-compra/pendiente-recepcion, /cuentas-por-pagar
 const router = express.Router();
 const ver = [authenticate, requirePermiso('compras:ver')];
+
+router.get('/compras', ver, async (req, res) =>
+  success(res, await compras.listar(req.user.empresaId)));
+
+router.post('/compras', authenticate, requirePermiso('compras:crear'), async (req, res) =>
+  success(res, await compras.confirmar(req.user, req.body, req.ip), 201));
 
 router.get('/proveedores', ver, async (req, res) =>
   success(res, await proveedores.listar(req.user.empresaId)));

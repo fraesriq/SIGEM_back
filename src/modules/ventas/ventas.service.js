@@ -2,20 +2,14 @@ const pool = require('../../config/database');
 const { ahoraChile } = require('../../utils/fechas');
 const bitacora = require('../../utils/bitacora');
 
+const { bloquearBodega, cargarProducto, aplicarMovimiento, milesimas } = require('../inventario/stock.service');
+
 const PLAZO_CREDITO_DIAS = 30;
 
 function httpError(message, statusCode = 400) {
   const error = new Error(message);
   error.statusCode = statusCode;
   return error;
-}
-
-async function parametroEntero(conn, empresaId, clave, fallback) {
-  const [[row]] = await conn.execute(
-    'SELECT valor FROM parametro_empresa WHERE empresa_id = ? AND clave = ?', [empresaId, clave]
-  );
-  const n = Number.parseInt(row?.valor, 10);
-  return Number.isInteger(n) && n > 0 ? n : fallback;
 }
 
 /**
@@ -27,7 +21,7 @@ async function parametroEntero(conn, empresaId, clave, fallback) {
 async function crearVenta(conn, { empresaId, usuarioId, ip }, body) {
   const ahora = ahoraChile();
   const hoy = ahora.slice(0, 10);
-  const bodegaId = await parametroEntero(conn, empresaId, 'bodega_venta_id', 1);
+  const bodegaId = await bloquearBodega(conn, empresaId);
 
   if (body.formaPago === 'CREDITO' && !body.clienteId) {
     throw httpError('Una venta a crédito necesita un cliente');
@@ -41,51 +35,15 @@ async function crearVenta(conn, { empresaId, usuarioId, ip }, body) {
 
   // Agrupa líneas repetidas del mismo producto.
   const pedido = new Map();
-  for (const l of body.lineas) pedido.set(l.productoId, (pedido.get(l.productoId) || 0) + l.cantidad);
-
+  for (const l of body.lineas) pedido.set(l.productoId, (pedido.get(l.productoId) || 0) + milesimas(l.cantidad));
   const detalles = [];
   let total = 0;
-  for (const [productoId, cantidad] of pedido) {
-    const [[p]] = await conn.execute(
-      `SELECT p.id, p.nombre, p.precio_venta, p.costo_promedio, p.controla_vencimiento, p.activo,
-              COALESCE(sb.cantidad, 0) AS stock
-         FROM producto p
-         LEFT JOIN stock_bodega sb ON sb.producto_id = p.id AND sb.bodega_id = ?
-        WHERE p.id = ? AND p.empresa_id = ?
-        FOR UPDATE`,
-      [bodegaId, productoId, empresaId]
-    );
-    if (!p || !p.activo) throw httpError(`El producto ${productoId} no existe o está inactivo`, 404);
-    if (Number(p.stock) < cantidad) {
-      throw httpError(`Stock insuficiente de ${p.nombre}: hay ${Number(p.stock)} y se piden ${cantidad}`, 409);
-    }
-
-    // Reparte la cantidad entre lotes vigentes (vence primero, sale primero).
-    let partes = [{ loteId: null, cantidad }];
-    if (p.controla_vencimiento) {
-      const [lotes] = await conn.execute(
-        `SELECT id, cantidad_actual FROM lote
-          WHERE producto_id = ? AND bodega_id = ? AND cantidad_actual > 0
-            AND (fecha_vencimiento IS NULL OR fecha_vencimiento >= ?)
-          ORDER BY fecha_vencimiento IS NULL, fecha_vencimiento, id FOR UPDATE`,
-        [productoId, bodegaId, hoy]
-      );
-      partes = [];
-      let falta = cantidad;
-      for (const lote of lotes) {
-        if (falta <= 0) break;
-        const toma = Math.min(falta, Number(lote.cantidad_actual));
-        partes.push({ loteId: lote.id, cantidad: toma });
-        falta -= toma;
-      }
-      if (falta > 0) {
-        throw httpError(`No hay lotes vigentes suficientes de ${p.nombre} (faltan ${falta}; puede haber lotes vencidos)`, 409);
-      }
-    }
-    for (const parte of partes) {
-      detalles.push({ producto: p, ...parte });
-      total += parte.cantidad * Number(p.precio_venta);
-    }
+  for (const [productoId, unidades] of [...pedido].sort(([a], [b]) => a - b)) {
+    const producto = await cargarProducto(conn, empresaId, bodegaId, productoId, 'venta');
+    const cantidad = unidades / 1000;
+    if (producto.stock < cantidad) throw httpError(`Stock insuficiente de ${producto.nombre}: hay ${producto.stock} y se piden ${cantidad}`, 409);
+    detalles.push({ producto, cantidad });
+    total += cantidad * Number(producto.precioVenta);
   }
 
   const totalNeto = Math.round(total / 1.19);
@@ -102,28 +60,14 @@ async function crearVenta(conn, { empresaId, usuarioId, ip }, body) {
   );
   const ventaId = venta.insertId;
 
-  for (const d of detalles) {
-    await conn.execute(
+  for (const { producto, cantidad } of detalles) {
+    const partes = await aplicarMovimiento(conn, { empresaId, usuarioId, bodegaId, producto, tipo: 'SALIDA_VENTA',
+      cantidad, costoUnitario: producto.costoPromedio, referenciaTipo: 'VENTA', referenciaId: ventaId,
+      motivo: `Venta V-${siguiente}`, fecha: ahora });
+    for (const parte of partes) await conn.execute(
       `INSERT INTO venta_detalle (venta_id, producto_id, cantidad, precio_unitario, descuento, costo_unitario, lote_id)
        VALUES (?, ?, ?, ?, 0, ?, ?)`,
-      [ventaId, d.producto.id, d.cantidad, d.producto.precio_venta, d.producto.costo_promedio, d.loteId]
-    );
-    if (d.loteId) {
-      await conn.execute('UPDATE lote SET cantidad_actual = cantidad_actual - ? WHERE id = ?', [d.cantidad, d.loteId]);
-    }
-    await conn.execute(
-      'UPDATE stock_bodega SET cantidad = cantidad - ?, actualizado_en = ? WHERE producto_id = ? AND bodega_id = ?',
-      [d.cantidad, ahora, d.producto.id, bodegaId]
-    );
-    const [[{ saldo }]] = await conn.execute(
-      'SELECT cantidad AS saldo FROM stock_bodega WHERE producto_id = ? AND bodega_id = ?', [d.producto.id, bodegaId]
-    );
-    await conn.execute(
-      `INSERT INTO movimiento_inventario (empresa_id, producto_id, bodega_id, lote_id, tipo, cantidad, costo_unitario,
-                                         saldo_posterior, referencia_tipo, referencia_id, motivo, usuario_id, fecha)
-       VALUES (?, ?, ?, ?, 'SALIDA_VENTA', ?, ?, ?, 'VENTA', ?, ?, ?, ?)`,
-      [empresaId, d.producto.id, bodegaId, d.loteId, d.cantidad, d.producto.costo_promedio, saldo,
-        ventaId, `Venta V-${siguiente}`, usuarioId, ahora]
+      [ventaId, producto.id, parte.cantidad, producto.precioVenta, producto.costoPromedio, parte.loteId]
     );
   }
 

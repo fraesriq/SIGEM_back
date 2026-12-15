@@ -55,6 +55,10 @@ async function openFixture(t) {
     APPLICATION_CLIENT_STORE: 'env', APPLICATION_CLIENTS: '{}'
   });
   t.mock.method(require('dotenv'), 'config', () => ({}));
+  // Each sequential fixture has its own application modules, pool and schema.
+  // Node runs test files in separate processes; never replace application modules outside this helper.
+  const source = join(__dirname, '../src') + '/';
+  for (const file of Object.keys(require.cache)) if (file.startsWith(source)) delete require.cache[file];
   pool = require('../src/config/database');
   server = require('../src/app').listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -74,7 +78,7 @@ module.exports = { openFixture };
 async function catalogFixture(t) {
   const fixture = await openFixture(t);
   const { db, query, request } = fixture;
-  for (const file of ['001_create_users_and_products.sql', '002_platform_clients.sql', '003_usuario_email_global.sql']) {
+  for (const file of ['001_create_users_and_products.sql', '002_platform_clients.sql', '003_usuario_email_global.sql', '004_compra_directa.sql']) {
     const migration = readFileSync(join(__dirname, '../database/migrations', file), 'utf8');
     for (const sql of migration.split(';').filter(s => s.trim())) await db.query(sql);
   }
