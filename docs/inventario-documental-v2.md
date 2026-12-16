@@ -1,5 +1,7 @@
 # Inventario documental anterior a C3
 
+**Edición definitiva posterior a este inventario:** [C3.1 aprobada](academia-c3-1/README.md) recupera la serie histórica de doce láminas y añade UML-13, despliegue previsto. Consulte el [inventario de cierre](academia-c3-1/inventario.md) y las [huellas definitivas](academia-c3-1/SHA256SUMS.txt). Las huellas siguientes siguen identificando los antecedentes históricos, no la edición de trece láminas.
+
 Se levantó antes de editar documentos. Las huellas identifican las fuentes concretas, no una versión remota. El DDL figura por referencia: no se copia ni se publica. **Edición vigente para entrega:** [cierre y guía de lectura](cierre-documental-v2.md). Los archivos de `academia-v2/` derivan de las fuentes del mismo nombre, salvo UML-08, nuevo. PEP I y la variante de doce diagramas se conservan como antecedentes, no como resultados actuales. No se identificó un manual operativo consolidado en estas ubicaciones.
 
 ## Carpeta académica externa `Proyecto de Especialidad/` (el nombre `Documentacion ` contiene un espacio final)
@@ -124,4 +126,3 @@ Se levantó antes de editar documentos. Las huellas identifican las fuentes conc
 | `SIGEM-Pyme_Evaluacion_Cumplimiento_y_Brechas.md` | Evaluación de brechas y estimación histórica | `e9d13e29edcf247cd2eafb9ecc871bd85b1ae265448b31f1f70adcd4407a797b` |
 | `SIGEM-Pyme_Levantamiento_Funcional.md` | Levantamiento funcional anterior a T1–T7 | `0a8a553394c8f5e5386e01cc4513c1323b5b50f4548c1be775ed8f862329ba95` |
 | `SIGEM-Pyme_schema.sql` | DDL empresarial original externo, referencia técnica restringida | `7ea8c59f8920a428ea8b68bc1892f89976ca0bbd3dc548fb3e45021c46a31919` |
-

@@ -1,0 +1,35 @@
+@startuml
+title UML-09 · Actividad · Venta inmediata
+|Vendedor / POS|
+start
+:Seleccionar productos sin identificar cliente;
+:Revisar el total calculado para el medio de pago;
+note right: El cálculo requiere ventas:crear y no reserva stock.
+:Confirmar el cobro al contado;\nindicar efectivo recibido si corresponde;
+note right: El folio externo es opcional. El POS no emite DTE.
+|API de ventas / MySQL|
+:Comprobar sesión, ventas:crear y entrada;
+if (¿Solicitud autorizada y válida?) then (Sí)
+  :Abrir transacción y bloquear bodega y saldos;
+else (No)
+  :Rechazar antes de abrir la transacción;
+  stop
+endif
+if (¿Stock, importes y efectivo válidos?) then (Sí)
+  :Registrar venta, líneas, salidas y kardex;\nauditar el cobro;
+  if (¿Escrituras correctas?) then (Sí)
+    :Confirmar la transacción;
+  else (No)
+    :Revertir todo y comunicar el error;
+    stop
+  endif
+else (No)
+  :Revertir sin venta ni salida parcial;
+  |Vendedor / POS|
+  :Mostrar motivo del rechazo;
+  stop
+endif
+|Vendedor / POS|
+:Mostrar venta registrada, cobro y vuelto si corresponde;
+stop
+@enduml

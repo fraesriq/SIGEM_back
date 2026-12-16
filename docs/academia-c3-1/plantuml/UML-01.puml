@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam actorBorderColor #102A43
+skinparam usecaseBorderColor #007B78
+skinparam usecaseBackgroundColor White
+title UML-01 · Vista general del sistema
+actor "Trabajador / Admin." as personal
+actor Administrativo as compras
+actor "Encargado de inventario" as bodega
+actor Vendedor as vendedor
+actor Contador as contador
+actor Administrador as admin
+rectangle "SIGEM-Pyme" {
+  package "Seguridad y administración · RF-01–04" {
+    usecase "Iniciar sesión" as sesion
+  }
+  package "Compras y proveedores · RF-05–08" {
+    usecase "Confirmar compra directa" as compra
+  }
+  package "Inventario y existencias · RF-09–13" {
+    usecase "Consultar el kardex" as kardex
+  }
+  package "Ventas a consumidor final · RF-14, 15, 18" {
+    usecase "Registrar venta inmediata" as venta
+    usecase "Asociar referencia externa" as referencia
+  }
+  package "Documentación tributaria · RF-19–23, 26" {
+    usecase "Importar factura XML" as xml
+    usecase "Validar archivo" as validar
+  }
+  package "Panel, reportes y configuración · RF-27–29" {
+    usecase "Configurar el negocio" as configurar
+  }
+}
+personal -- sesion
+compras -- compra
+bodega -- kardex
+vendedor -- venta
+contador -- xml
+admin -- configurar
+referencia ..> venta : <<extend>>
+xml ..> validar : <<include>>
+caption Las asociaciones ilustran objetivos habituales, no permisos exclusivos.
+@enduml

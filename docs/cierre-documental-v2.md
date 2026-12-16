@@ -1,5 +1,7 @@
 # C3 — Cierre documental y académico de SIGEM-Pyme v2.0
 
+**C3.1 cerrada documentalmente:** el responsable académico aprobó las trece láminas definitivas. Para citarlas o editarlas, use el [índice de la edición aprobada](academia-c3-1/README.md), el [dictamen y expediente de cierre](academia-c3-1/verificacion.md) y la [guía de referencias académicas](academia-c3-1/referencias/README.md). La descripción, los archivos y las huellas de la entrega histórica C3 se conservan a continuación.
+
 **Objeto del dictamen:** el minimarket validado en un entorno local desechable, no un sistema certificado para producción. C3 documenta las entregas T1–T7 y la corrección C2.1 aceptada. No modifica el producto, no cambia requisitos y no constituye una ejecución adicional de las pruebas funcionales.
 
 **Dictamen final:** apto para cierre académico y técnico local. La revisión independiente y su recomprobación focalizada dieron por cumplidos S1–S6. No acredita aptitud para producción.

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">UML-04 · Inventario y existencias</title><desc id="desc">El encargado contrasta el saldo del sistema con el conteo físico y puede rastrear el origen de cada movimiento. La bodega y el lote identifican dónde se registra el saldo; no son bodegas administrables por el usuario.</desc>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1500" height="126" rx="0" fill="#102a43" stroke="none" stroke-width="1.3"/>
+<rect x="52" y="25" width="28" height="4" rx="0" fill="#5bd1c5" stroke="none" stroke-width="1.3"/>
+<text x="92" y="34" font-size="18" font-weight="550" letter-spacing="0" fill="#b2d6de" text-anchor="start">SIGEM-Pyme  /  Arquitectura funcional</text>
+<text x="52" y="92" font-size="42" font-weight="700" letter-spacing="0" fill="white" text-anchor="start">Inventario y existencias</text>
+<text x="1446" y="55" font-size="26" font-weight="700" letter-spacing="0" fill="white" text-anchor="end">UML-04</text>
+<text x="1446" y="86" font-size="14" font-weight="700" letter-spacing="1.6" fill="#90ded4" text-anchor="end">EDICIÓN  ·  C3.1</text>
+<text x="52" y="164" font-size="20" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">El encargado contrasta el saldo del sistema con el conteo físico y puede rastrear el origen de cada movimiento.</text>
+<rect x="234" y="201" width="1213" height="660" rx="12" fill="#ffffff" stroke="#102a43" stroke-width="1.8"/>
+<text x="262" y="234" font-size="25" font-weight="700" letter-spacing="0" fill="#15344a" text-anchor="start">SIGEM-Pyme</text>
+<text x="1419" y="233" font-size="14" font-weight="700" letter-spacing="1.3" fill="#007b78" text-anchor="end">LÍMITE DEL SISTEMA</text>
+<path d="M133 550 H211 L313 310 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 H211 L313 430 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 H211 L313 550 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 H211 L313 670 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 H211 L313 790 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="110" cy="521" r="12" fill="white" stroke="#007b78" stroke-width="3"/>
+<path d="M110 533 v35 m-23 -18 h46 M110 568 l-17 23 M110 568 l17 23" fill="none" stroke="#102a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="110" y="619" font-size="17" font-weight="600" fill="#15344a" text-anchor="middle">Encargado de inventario</text>
+<ellipse cx="547" cy="310" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="303" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-09</text>
+<text x="547" y="326" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Gestionar productos</text>
+<path d="M833 291 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="306" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Catálogo</text>
+<text x="852" y="332" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Crear y actualizar las fichas de productos.</text>
+<ellipse cx="547" cy="430" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="423" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-10</text>
+<text x="547" y="446" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Consultar existencias</text>
+<path d="M833 411 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="426" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Saldo total</text>
+<text x="852" y="452" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Consultar el stock único del producto en el negocio.</text>
+<ellipse cx="547" cy="550" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="543" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-11</text>
+<text x="547" y="566" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Consultar el kardex</text>
+<path d="M833 531 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="546" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Historial de movimientos</text>
+<text x="852" y="572" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Revisar el origen, la cantidad y el saldo posterior.</text>
+<ellipse cx="547" cy="670" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="663" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-12</text>
+<text x="547" y="686" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Ajustar existencias</text>
+<path d="M833 651 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="666" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Conteo físico</text>
+<text x="852" y="692" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Contrastar la cantidad contada con el saldo vigente.</text>
+<ellipse cx="547" cy="790" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="783" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-13</text>
+<text x="547" y="806" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Consultar alertas</text>
+<path d="M833 771 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="786" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Seguimiento</text>
+<text x="852" y="812" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Detectar stock bajo el mínimo y lotes próximos a vencer o vencidos.</text>
+<text x="52" y="894" font-size="18" font-weight="700" fill="#007b78" text-anchor="start">Cómo leerla</text>
+<text x="177" y="894" font-size="18" font-weight="400" fill="#15344a" text-anchor="start">La bodega y el lote identifican dónde se registra el saldo; no son bodegas administrables por el usuario.</text>
+<text x="177" y="920" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Las asociaciones ilustran tareas habituales; no asignan permisos exclusivos al rol.</text>
+<path d="M52 942 H1448" fill="none" stroke="#c6d9dc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="971" font-size="16" font-weight="600" letter-spacing="0" fill="#466071" text-anchor="start">AIEP  ·  Proyecto de Especialidad</text>
+<text x="745" y="971" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="middle">SIGEM-Pyme v2.0   /   Edición académica</text>
+<text x="1448" y="971" font-size="17" font-weight="700" letter-spacing="0" fill="#102a43" text-anchor="end">04 / 13</text>
+</svg>

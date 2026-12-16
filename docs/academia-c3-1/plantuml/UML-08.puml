@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF8F7
+skinparam activityBorderColor #007B78
+title UML-08 · Actividad · Compra directa
+|Puesto administrativo|
+start
+:Seleccionar proveedor;
+:Ingresar las líneas y el lote cuando corresponda;
+:Confirmar condición de pago y UUID;
+|API|
+:Validar sesión, permiso y formato;
+if (¿Solicitud admitida?) then (sí)
+  :Buscar confirmación por empresa y UUID bajo bloqueo;
+else (no)
+  :Rechazar solicitud sin cambios;
+  stop
+endif
+if (¿UUID previo?) then (existe)
+  if (¿Mismo contenido?) then (sí)
+    :Devolver compra previa sin duplicar movimientos;
+  else (no)
+    :Rechazar conflicto (409);
+  endif
+  stop
+else (nuevo)
+  |MySQL|
+  :Guardar cabecera, recepción y líneas;
+  :Aumentar existencias y registrar entrada de kardex;
+  :Registrar saldo pagado o pendiente y auditoría;
+  :Confirmar la transacción;
+  note right
+    Un fallo de escritura revierte la transacción.
+    No quedan recepciones ni movimientos parciales.
+  end note
+  stop
+endif
+@enduml

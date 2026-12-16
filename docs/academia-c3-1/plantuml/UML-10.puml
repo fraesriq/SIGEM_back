@@ -1,0 +1,39 @@
+@startuml
+title UML-10 · Actividad · Importación y conciliación
+|Contador|
+start
+:Seleccionar XML de factura 33 o CSV del RCV;\npara CSV, elegir libro y período;
+|API / importación|
+:Exigir sesión y documentos:crear;
+:Validar el formato y la empresa;\nen XML, determinar el origen por RUT;
+repeat
+  :Evaluar la factura XML o una fila del CSV admisible;
+if (¿Dato válido?) then (Sí)
+  if (¿Dato nuevo?) then (Sí)
+    :Guardar la factura y sus detalles (XML)\no el registro RCV (CSV);
+  else (No)
+    :Contar duplicado o informar conflicto de identidad;\nconservar el original;
+  endif
+else (No)
+  :Informar el error sin incorporar el dato inválido;
+endif
+repeat while (¿Quedan filas del CSV?) is (Sí) not (No)
+:Informar el resultado de la importación;
+note right
+  CSV parcial: se guardaron filas nuevas y otras tienen errores.
+end note
+stop
+|Contador|
+start
+:Consultar comparación del período;
+|API / consulta|
+:Exigir documentos:ver y consultar por empresa;
+:Cruzar XML y RCV por libro, tipo, folio y RUT de contraparte;
+|Contador|
+:Leer coincidencias, diferencias de total,\nfuentes ausentes y casos no comparables;
+note right
+  La consulta no modifica vínculos.
+  Perfil RCV provisional, sin homologación ni conexión al SII.
+end note
+stop
+@enduml

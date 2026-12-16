@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-04 · Inventario y existencias
+actor "Encargado de inventario" as A0
+rectangle "SIGEM-Pyme" {
+  usecase "RF-09\nGestionar productos" as RF9
+  usecase "RF-10\nConsultar existencias" as RF10
+  usecase "RF-11\nConsultar el kardex" as RF11
+  usecase "RF-12\nAjustar existencias" as RF12
+  usecase "RF-13\nConsultar alertas" as RF13
+}
+A0 -- RF9
+A0 -- RF10
+A0 -- RF11
+A0 -- RF12
+A0 -- RF13
+note right of RF9 : Crear y actualizar las fichas de productos.
+note right of RF10 : Consultar el stock único del producto en el negocio.
+note right of RF11 : Revisar el origen, la cantidad y el saldo posterior.
+note right of RF12 : Contrastar la cantidad contada con el saldo vigente.
+note right of RF13 : Detectar stock bajo el mínimo y lotes próximos a vencer o vencidos.
+caption La bodega y el lote identifican dónde se registra el saldo; no son bodegas administrables por el usuario.
+footer AIEP · Proyecto de Especialidad | SIGEM-Pyme v2.0 · Edición académica | 04 / 13
+@enduml

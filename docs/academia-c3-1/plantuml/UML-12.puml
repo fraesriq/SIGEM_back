@@ -1,0 +1,22 @@
+@startuml
+title UML-12 · Arquitectura de componentes
+left to right direction
+component "SIGEM_front\nPosForm · ImportWizard\nDocumentRepository" as SPA
+package "SIGEM_back" {
+  component "API de negocio\nventas.service\nimportacion-xml.service\nimportacion-rcv.service" as API
+  component "Control de acceso\nauth.middleware\npermission.middleware" as AUTH
+  component "Acceso a datos\nconfig/database" as DATA
+  interface "HTTP /api" as HTTP
+  interface "Pool SQL" as POOL
+  HTTP - API
+  API ..> AUTH : protege las rutas
+  API ..> POOL : usa
+  POOL - DATA
+}
+SPA ..> HTTP : usa
+legend bottom
+  SII no conectado: SIGEM importa archivos locales y no emite DTE.
+  El perfil CSV del RCV es provisional y no está homologado.
+  Despliegue previsto: véase UML-13.
+endlegend
+@enduml

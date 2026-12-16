@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-03 · Compras y proveedores
+actor "Administrativo" as A0
+rectangle "SIGEM-Pyme" {
+  usecase "RF-05\nGestionar proveedores" as RF5
+  usecase "RF-06\nConfirmar compra directa" as RF6
+  usecase "RF-08\nRegistrar pago al proveedor" as RF8
+  usecase "RF-07\nRegistrar entrada de mercadería" as RF7
+}
+A0 -- RF5
+A0 -- RF6
+A0 -- RF8
+RF6 ..> RF7 : <<include>>
+note right of RF5 : Consultar, crear y actualizar los datos del proveedor.
+note right of RF8 : Aplicar el pago al saldo pendiente de la cuenta.
+caption La entrada de mercadería forma parte de la compra. Registrar un pago posterior es una operación distinta.
+footer AIEP · Proyecto de Especialidad | SIGEM-Pyme v2.0 · Edición académica | 03 / 13
+@enduml

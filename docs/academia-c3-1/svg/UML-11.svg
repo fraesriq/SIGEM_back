@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">UML-11 · Secuencia · Registro transaccional de venta</title><desc id="desc">La API responde con la venta creada después de confirmar las escrituras en MySQL. El cálculo previo del POS queda fuera de la transacción.</desc>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1500" height="126" rx="0" fill="#102a43" stroke="none" stroke-width="1.3"/>
+<rect x="52" y="25" width="28" height="4" rx="0" fill="#5bd1c5" stroke="none" stroke-width="1.3"/>
+<text x="92" y="34" font-size="18" font-weight="550" letter-spacing="0" fill="#b2d6de" text-anchor="start">SIGEM-Pyme  /  Arquitectura funcional</text>
+<text x="52" y="92" font-size="42" font-weight="700" letter-spacing="0" fill="white" text-anchor="start">Secuencia · Registro transaccional de venta</text>
+<text x="1446" y="55" font-size="26" font-weight="700" letter-spacing="0" fill="white" text-anchor="end">UML-11</text>
+<text x="1446" y="86" font-size="14" font-weight="700" letter-spacing="1.6" fill="#90ded4" text-anchor="end">EDICIÓN  ·  C3.1</text>
+<text x="52" y="164" font-size="20" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">La API responde con la venta creada después de confirmar las escrituras en MySQL. El cálculo previo del POS queda fuera de la transacción.</text>
+<rect x="52" y="198" width="1396" height="38" rx="0" fill="#102a43" stroke="none" stroke-width="1.3"/>
+<text x="71" y="223" font-size="15" font-weight="700" letter-spacing="1.3" fill="white" text-anchor="start">INTERACCIÓN ENTRE PARTICIPANTES</text>
+<text x="1428" y="223" font-size="15" font-weight="600" letter-spacing="0" fill="#bee5e4" text-anchor="end">RF-14 / RF-15 / RF-18</text>
+<rect x="62" y="252" width="220" height="48" rx="9" fill="#eff7f7" stroke="#007b78" stroke-width="1.5"/>
+<text x="172.0" y="283.0" font-size="21" font-weight="700" fill="#102a43" text-anchor="middle">Vendedor</text>
+<path d="M172 300 L172 835" fill="none" stroke="#c6d9dc" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="394" y="252" width="220" height="48" rx="9" fill="#eff7f7" stroke="#007b78" stroke-width="1.5"/>
+<text x="504.0" y="283.0" font-size="21" font-weight="700" fill="#102a43" text-anchor="middle">Frontend POS</text>
+<path d="M504 300 L504 835" fill="none" stroke="#c6d9dc" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="780" y="252" width="220" height="48" rx="9" fill="#eff7f7" stroke="#007b78" stroke-width="1.5"/>
+<text x="890.0" y="283.0" font-size="21" font-weight="700" fill="#102a43" text-anchor="middle">API de ventas</text>
+<path d="M890 300 L890 835" fill="none" stroke="#c6d9dc" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="1201" y="252" width="220" height="48" rx="9" fill="#eff7f7" stroke="#007b78" stroke-width="1.5"/>
+<text x="1311.0" y="283.0" font-size="21" font-weight="700" fill="#102a43" text-anchor="middle">MySQL</text>
+<path d="M1311 300 L1311 835" fill="none" stroke="#c6d9dc" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="498" y="340" width="12" height="480" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<rect x="884" y="382" width="12" height="405" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<rect x="1305" y="442" width="12" height="36" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<rect x="1305" y="547" width="12" height="12" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<rect x="1305" y="576" width="12" height="12" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<rect x="1305" y="605" width="12" height="25" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<rect x="1305" y="752" width="12" height="20" fill="#e0f2f1" stroke="#007b78" stroke-width="1.5"/>
+<path d="M172 340 H498" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="498,340 488,345 488,335" fill="#102a43"/>
+<text x="338.0" y="332" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">1 · Confirmar carrito y cobro</text>
+<path d="M510 382 H884" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="884,382 874,387 874,377" fill="#102a43"/>
+<text x="697.0" y="374" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">2 · POST /api/ventas</text>
+<text x="905" y="406" font-size="16" font-weight="550" fill="#466071" text-anchor="start">Validar sesión, ventas:crear y entrada</text>
+<path d="M896 442 H1305" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="1305,442 1295,437 1295,447" fill="#102a43"/>
+<text x="1100.5" y="436" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">3 · Iniciar transacción; bloquear bodega y saldos</text>
+<text x="697" y="437" font-size="16" font-weight="550" fill="#466071" text-anchor="middle">Productos en orden ascendente de ID</text>
+<path d="M1305 478 H896" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M906 473 L896 478 L906 483" fill="none" stroke="#007b78" stroke-width="2"/>
+<text x="1100.5" y="472" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">4 · Devolver precios y existencias</text>
+<rect x="72" y="493" width="1346" height="350" fill="none" stroke="#007b78" stroke-width="1.5"/>
+<path d="M72 493 H143 V509 L130 522 H72 Z" fill="#eff7f7" stroke="#007b78" stroke-width="1.5"/>
+<text x="86" y="513" font-size="18" font-weight="700" fill="#102a43" text-anchor="start">alt</text>
+<text x="187" y="516" font-size="17" font-weight="650" fill="#007b78">[Stock, importes y cobro válidos;</text>
+<text x="187" y="538" font-size="17" font-weight="650" fill="#007b78">transacción sin errores]</text>
+<path d="M896 547 H1305" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="1305,547 1295,542 1295,552" fill="#102a43"/>
+<text x="1100" y="541" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">5 · Guardar venta, salidas, kardex y líneas</text>
+<path d="M896 576 H1305" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="1305,576 1295,571 1295,581" fill="#102a43"/>
+<text x="1100" y="570" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">6 · Registrar auditoría del cobro</text>
+<path d="M896 605 H1305" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="1305,605 1295,600 1295,610" fill="#102a43"/>
+<text x="1100" y="599" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">7 · COMMIT</text>
+<path d="M1305 630 H896" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M906 625 L896 630 L906 635" fill="none" stroke="#007b78" stroke-width="2"/>
+<text x="1100" y="624" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">Confirmación completada</text>
+<path d="M884 654 H510" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M520 649 L510 654 L520 659" fill="none" stroke="#007b78" stroke-width="2"/>
+<text x="697" y="648" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">HTTP 201 y venta registrada</text>
+<path d="M498 680 H172" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M182 675 L172 680 L182 685" fill="none" stroke="#007b78" stroke-width="2"/>
+<text x="338" y="674" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">Cobro y vuelto, si corresponde</text>
+<path d="M72 696 H1418" fill="none" stroke="#007b78" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="187" y="720" font-size="17" font-weight="650" fill="#007b78">[Falla un control de stock, importes</text>
+<text x="187" y="742" font-size="17" font-weight="650" fill="#007b78">o cobro, o falla la transacción]</text>
+<path d="M896 752 H1305" fill="none" stroke="#102a43" stroke-width="2"/>
+<polygon points="1305,752 1295,747 1295,757" fill="#102a43"/>
+<text x="1100.5" y="746" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">Revertir la transacción (ROLLBACK)</text>
+<path d="M1305 772 H896" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M906 767 L896 772 L906 777" fill="none" stroke="#007b78" stroke-width="2"/>
+<path d="M884 787 H510" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M520 782 L510 787 L520 792" fill="none" stroke="#007b78" stroke-width="2"/>
+<text x="697.0" y="781" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">Devolver error sin venta parcial</text>
+<path d="M498 820 H172" fill="none" stroke="#007b78" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M182 815 L172 820 L182 825" fill="none" stroke="#007b78" stroke-width="2"/>
+<text x="338.0" y="814" font-size="17" font-weight="550" fill="#102a43" text-anchor="middle">Mostrar el rechazo</text>
+<text x="52" y="883" font-size="17" font-weight="700" fill="#007b78" text-anchor="start">Control previo</text>
+<text x="190" y="883" font-size="18" font-weight="550" fill="#102a43" text-anchor="start">Solo una solicitud autorizada y válida abre la transacción; en otro caso, la API responde sin iniciarla.</text>
+<text x="190" y="912" font-size="17" font-weight="550" fill="#102a43" text-anchor="start">Si se pierde la respuesta, verificar el resultado antes de repetir: el POS no utiliza una clave de reintento.</text>
+<path d="M52 942 H1448" fill="none" stroke="#c6d9dc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="971" font-size="16" font-weight="600" letter-spacing="0" fill="#466071" text-anchor="start">AIEP  ·  Proyecto de Especialidad</text>
+<text x="745" y="971" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="middle">SIGEM-Pyme v2.0   /   Edición académica</text>
+<text x="1448" y="971" font-size="17" font-weight="700" letter-spacing="0" fill="#102a43" text-anchor="end">11 / 13</text>
+</svg>

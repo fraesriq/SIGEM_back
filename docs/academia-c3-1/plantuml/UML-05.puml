@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-05 · Ventas a consumidor final
+actor "Vendedor" as A0
+rectangle "SIGEM-Pyme" {
+  usecase "RF-14 · RF-15\nRegistrar venta inmediata\na consumidor final" as Venta
+  usecase "RF-18\nAsociar referencia externa" as Referencia
+}
+A0 -- Venta
+Referencia ..> Venta : <<extend>>
+note bottom of Venta : Cobro al contado sin ficha de cliente ni RUT.
+note bottom of Referencia : Solo si se consigna un folio externo.
+caption El folio externo es opcional. Consignarlo no emite un documento tributario electrónico.
+footer AIEP · Proyecto de Especialidad | SIGEM-Pyme v2.0 · Edición académica | 05 / 13
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+title UML-11 · Secuencia · Registro transaccional de venta
+actor Vendedor as V
+participant "Frontend POS" as P
+participant "API de ventas" as A
+database MySQL as M
+V -> P : Confirmar carrito y cobro
+activate P
+P -> A : POST /api/ventas
+activate A
+note right of A : Validar sesión, ventas:crear y entrada
+break Solicitud denegada o inválida
+  A -->> P : Rechazo antes de abrir la transacción
+  P -->> V : Motivo del rechazo
+end
+A -> M : Iniciar transacción; bloquear bodega y saldos\npor ID de producto ascendente
+activate M
+M -->> A : Precios y existencias
+deactivate M
+alt [Stock, importes y cobro válidos; transacción sin errores]
+  A -> M : Guardar cabecera, salidas, kardex y líneas
+  activate M
+  deactivate M
+  A -> M : Registrar auditoría con evidencia del cobro
+  activate M
+  deactivate M
+  A -> M : COMMIT
+  activate M
+  M -->> A : Confirmación completada
+  deactivate M
+  A -->> P : HTTP 201 y venta registrada
+  P -->> V : Cobro y vuelto, si corresponde
+else [Falla un control de stock, importes o cobro, o falla la transacción]
+  A -> M : ROLLBACK
+  activate M
+  M -->> A : Reversión completada
+  deactivate M
+  A -->> P : Error sin venta parcial
+  P -->> V : Motivo del rechazo
+end
+deactivate A
+deactivate P
+note over V,P : Si se pierde la respuesta, verificar la venta antes de repetir.
+@enduml

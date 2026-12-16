@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">UML-01 · Vista general del sistema</title><desc id="desc">Seis áreas recogen 25 RF. Las asociaciones muestran objetivos representativos, no una lista exhaustiva de permisos. La referencia externa extiende la venta inmediata; la importación incluye la validación.</desc><defs><marker id="flow" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 L10 5 L1 9" fill="none" stroke="#15344a" stroke-width="1.7"/></marker><marker id="dep" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="8" orient="auto"><path d="M1 1 L10 5 L1 9" fill="none" stroke="#007b78" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1500" height="126" rx="0" fill="#102a43" stroke="none" stroke-width="1.3"/>
+<rect x="52" y="25" width="28" height="4" rx="0" fill="#5bd1c5" stroke="none" stroke-width="1.3"/>
+<text x="92" y="34" font-size="18" font-weight="550" letter-spacing="0" fill="#b2d6de" text-anchor="start">SIGEM-Pyme  /  Arquitectura funcional</text>
+<text x="52" y="92" font-size="42" font-weight="700" letter-spacing="0" fill="white" text-anchor="start">Vista general del sistema</text>
+<text x="1446" y="55" font-size="26" font-weight="700" letter-spacing="0" fill="white" text-anchor="end">UML-01</text>
+<text x="1446" y="86" font-size="14" font-weight="700" letter-spacing="1.6" fill="#90ded4" text-anchor="end">MUESTRA  ·  C3.1</text>
+<text x="52" y="164" font-size="20" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">Casos de uso representativos por área. Los códigos RF de la derecha delimitan el alcance de cada lámina de detalle.</text>
+<rect x="234" y="201" width="1213" height="660" rx="12" fill="#ffffff" stroke="#102a43" stroke-width="1.8"/>
+<text x="262" y="234" font-size="25" font-weight="700" letter-spacing="0" fill="#15344a" text-anchor="start">SIGEM-Pyme</text>
+<text x="1419" y="233" font-size="14" font-weight="700" letter-spacing="1.3" fill="#007b78" text-anchor="end">LÍMITE DEL SISTEMA</text>
+<text x="108" y="234" font-size="14" font-weight="700" letter-spacing="1.4" fill="#007b78" text-anchor="middle">ACTOR</text>
+<rect x="250" y="248" width="1181" height="93" rx="8" fill="#f4f9fa" stroke="#c6d9dc" stroke-width="1"/>
+<text x="272" y="271" font-size="17" font-weight="650" letter-spacing="0" fill="#102a43" text-anchor="start">Seguridad y administración</text>
+<circle cx="108" cy="268" r="9" fill="white" stroke="#007b78" stroke-width="2.8"/>
+<path d="M108 277 v22 m-17 -14 h34 M108 298 l-13 17 M108 298 l13 17" fill="none" stroke="#102a43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="336" font-size="17" font-weight="600" letter-spacing="0" fill="#102a43" text-anchor="middle">Trabajador / Admin.</text>
+<path d="M125 285 H192 V305 H294" fill="none" stroke="#466071" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="483" cy="305" rx="189" ry="26" fill="white" stroke="#102a43" stroke-width="1.8"/>
+<text x="483" y="311" font-size="19" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Iniciar sesión</text>
+<text x="1408" y="271" font-size="13" font-weight="700" letter-spacing="1" fill="#007b78" text-anchor="end">DETALLE  /  UML-02</text>
+<text x="1408" y="311" font-size="16" font-weight="550" letter-spacing="0" fill="#466071" text-anchor="end">RF-01 · 02 · 03 · 04</text>
+<rect x="747" y="288" width="3" height="34" rx="0" fill="#71aaa8" stroke="none" stroke-width="1.3"/>
+<text x="764" y="303" font-size="17" font-weight="600" letter-spacing="0" fill="#15344a" text-anchor="start">Perfil vigente</text>
+<text x="764" y="324" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">La API decide por operación.</text>
+<rect x="250" y="348" width="1181" height="93" rx="8" fill="#eef7f6" stroke="#c6d9dc" stroke-width="1"/>
+<text x="272" y="371" font-size="17" font-weight="650" letter-spacing="0" fill="#102a43" text-anchor="start">Compras y proveedores</text>
+<circle cx="108" cy="368" r="9" fill="white" stroke="#007b78" stroke-width="2.8"/>
+<path d="M108 377 v22 m-17 -14 h34 M108 398 l-13 17 M108 398 l13 17" fill="none" stroke="#102a43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="436" font-size="17" font-weight="600" letter-spacing="0" fill="#102a43" text-anchor="middle">Administrativo</text>
+<path d="M125 385 H192 V405 H294" fill="none" stroke="#466071" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="483" cy="405" rx="189" ry="26" fill="white" stroke="#102a43" stroke-width="1.8"/>
+<text x="483" y="411" font-size="19" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Confirmar compra directa</text>
+<text x="1408" y="371" font-size="13" font-weight="700" letter-spacing="1" fill="#007b78" text-anchor="end">DETALLE  /  UML-03</text>
+<text x="1408" y="411" font-size="16" font-weight="550" letter-spacing="0" fill="#466071" text-anchor="end">RF-05 · 06 · 07 · 08</text>
+<rect x="747" y="388" width="3" height="34" rx="0" fill="#71aaa8" stroke="none" stroke-width="1.3"/>
+<text x="764" y="403" font-size="17" font-weight="600" letter-spacing="0" fill="#15344a" text-anchor="start">Recepción en la misma compra</text>
+<text x="764" y="424" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">No requiere orden previa.</text>
+<rect x="250" y="448" width="1181" height="93" rx="8" fill="#f4f9fa" stroke="#c6d9dc" stroke-width="1"/>
+<text x="272" y="471" font-size="17" font-weight="650" letter-spacing="0" fill="#102a43" text-anchor="start">Inventario y existencias</text>
+<circle cx="108" cy="468" r="9" fill="white" stroke="#007b78" stroke-width="2.8"/>
+<path d="M108 477 v22 m-17 -14 h34 M108 498 l-13 17 M108 498 l13 17" fill="none" stroke="#102a43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="536" font-size="17" font-weight="600" letter-spacing="0" fill="#102a43" text-anchor="middle">Encargado de inventario</text>
+<path d="M125 485 H192 V505 H294" fill="none" stroke="#466071" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="483" cy="505" rx="189" ry="26" fill="white" stroke="#102a43" stroke-width="1.8"/>
+<text x="483" y="511" font-size="19" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Consultar el kardex</text>
+<text x="1408" y="471" font-size="13" font-weight="700" letter-spacing="1" fill="#007b78" text-anchor="end">DETALLE  /  UML-04</text>
+<text x="1408" y="511" font-size="16" font-weight="550" letter-spacing="0" fill="#466071" text-anchor="end">RF-09 · 10 · 11 · 12 · 13</text>
+<rect x="747" y="488" width="3" height="34" rx="0" fill="#71aaa8" stroke="none" stroke-width="1.3"/>
+<text x="764" y="503" font-size="17" font-weight="600" letter-spacing="0" fill="#15344a" text-anchor="start">Rastro de existencias</text>
+<text x="764" y="524" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">Entradas, salidas y ajustes.</text>
+<rect x="250" y="548" width="1181" height="93" rx="8" fill="#eef7f6" stroke="#c6d9dc" stroke-width="1"/>
+<text x="272" y="571" font-size="17" font-weight="650" letter-spacing="0" fill="#102a43" text-anchor="start">Ventas a consumidor final</text>
+<circle cx="108" cy="568" r="9" fill="white" stroke="#007b78" stroke-width="2.8"/>
+<path d="M108 577 v22 m-17 -14 h34 M108 598 l-13 17 M108 598 l13 17" fill="none" stroke="#102a43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="636" font-size="17" font-weight="600" letter-spacing="0" fill="#102a43" text-anchor="middle">Vendedor</text>
+<path d="M125 585 H192 V605 H294" fill="none" stroke="#466071" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="483" cy="605" rx="189" ry="26" fill="white" stroke="#102a43" stroke-width="1.8"/>
+<text x="483" y="611" font-size="19" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Registrar venta inmediata</text>
+<text x="1408" y="571" font-size="13" font-weight="700" letter-spacing="1" fill="#007b78" text-anchor="end">DETALLE  /  UML-05</text>
+<text x="1408" y="611" font-size="16" font-weight="550" letter-spacing="0" fill="#466071" text-anchor="end">RF-14 · 15 · 18</text>
+<ellipse cx="937" cy="605" rx="160" ry="26" fill="white" stroke="#007b78" stroke-width="1.8"/>
+<text x="937" y="611" font-size="18" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Asociar referencia externa</text>
+<path d="M777 605 H672" fill="none" stroke="#007b78" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dep)" stroke-dasharray="6 5"/>
+<text x="724" y="596" font-size="14" font-weight="600" letter-spacing="0" fill="#007b78" text-anchor="middle">«extend»</text>
+<rect x="250" y="648" width="1181" height="93" rx="8" fill="#f4f9fa" stroke="#c6d9dc" stroke-width="1"/>
+<text x="272" y="671" font-size="17" font-weight="650" letter-spacing="0" fill="#102a43" text-anchor="start">Documentación tributaria</text>
+<circle cx="108" cy="668" r="9" fill="white" stroke="#007b78" stroke-width="2.8"/>
+<path d="M108 677 v22 m-17 -14 h34 M108 698 l-13 17 M108 698 l13 17" fill="none" stroke="#102a43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="736" font-size="17" font-weight="600" letter-spacing="0" fill="#102a43" text-anchor="middle">Contador</text>
+<path d="M125 685 H192 V705 H294" fill="none" stroke="#466071" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="483" cy="705" rx="189" ry="26" fill="white" stroke="#102a43" stroke-width="1.8"/>
+<text x="483" y="711" font-size="19" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Importar factura XML</text>
+<text x="1408" y="671" font-size="13" font-weight="700" letter-spacing="1" fill="#007b78" text-anchor="end">DETALLE  /  UML-06</text>
+<text x="1408" y="711" font-size="16" font-weight="550" letter-spacing="0" fill="#466071" text-anchor="end">RF-19 · 20 · 21 · 22 · 23 · 26</text>
+<ellipse cx="937" cy="705" rx="160" ry="26" fill="white" stroke="#007b78" stroke-width="1.8"/>
+<text x="937" y="711" font-size="18" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Validar archivo</text>
+<path d="M672 705 H777" fill="none" stroke="#007b78" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#dep)" stroke-dasharray="6 5"/>
+<text x="725" y="696" font-size="14" font-weight="600" letter-spacing="0" fill="#007b78" text-anchor="middle">«include»</text>
+<rect x="250" y="748" width="1181" height="93" rx="8" fill="#eef7f6" stroke="#c6d9dc" stroke-width="1"/>
+<text x="272" y="771" font-size="17" font-weight="650" letter-spacing="0" fill="#102a43" text-anchor="start">Panel, reportes y configuración</text>
+<circle cx="108" cy="768" r="9" fill="white" stroke="#007b78" stroke-width="2.8"/>
+<path d="M108 777 v22 m-17 -14 h34 M108 798 l-13 17 M108 798 l13 17" fill="none" stroke="#102a43" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="836" font-size="17" font-weight="600" letter-spacing="0" fill="#102a43" text-anchor="middle">Administrador</text>
+<path d="M125 785 H192 V805 H294" fill="none" stroke="#466071" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="483" cy="805" rx="189" ry="26" fill="white" stroke="#102a43" stroke-width="1.8"/>
+<text x="483" y="811" font-size="19" font-weight="550" letter-spacing="0" fill="#15344a" text-anchor="middle">Configurar el negocio</text>
+<text x="1408" y="771" font-size="13" font-weight="700" letter-spacing="1" fill="#007b78" text-anchor="end">DETALLE  /  UML-07</text>
+<text x="1408" y="811" font-size="16" font-weight="550" letter-spacing="0" fill="#466071" text-anchor="end">RF-27 · 28 · 29</text>
+<rect x="747" y="788" width="3" height="34" rx="0" fill="#71aaa8" stroke="none" stroke-width="1.3"/>
+<text x="764" y="803" font-size="17" font-weight="600" letter-spacing="0" fill="#15344a" text-anchor="start">Configuración del negocio</text>
+<text x="764" y="824" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">Requiere ADMIN y permiso.</text>
+<text x="52" y="894" font-size="18" font-weight="700" letter-spacing="0" fill="#007b78" text-anchor="start">Cómo leerla</text>
+<text x="177" y="894" font-size="18" font-weight="400" letter-spacing="0" fill="#15344a" text-anchor="start">Las asociaciones ilustran tareas habituales; no asignan permisos exclusivos al rol.</text>
+<text x="177" y="920" font-size="17" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">«extend»: referencia externa opcional.   «include»: validación obligatoria, también presente al importar CSV.</text>
+<path d="M52 942 H1448" fill="none" stroke="#c6d9dc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="971" font-size="16" font-weight="600" letter-spacing="0" fill="#466071" text-anchor="start">AIEP  ·  Proyecto de Especialidad</text>
+<text x="745" y="971" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="middle">SIGEM-Pyme v2.0   /   Revisión visual</text>
+<text x="1448" y="971" font-size="17" font-weight="700" letter-spacing="0" fill="#102a43" text-anchor="end">01 / 12</text>
+</svg>

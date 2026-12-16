@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif"><title id="title">UML-06 · Documentación tributaria</title><desc id="desc">El contador importa archivos locales, contrasta facturas con el RCV del período y obtiene evidencia documental. El perfil CSV del RCV es provisional y limita la conciliación. No hay conexión con el SII ni certificación tributaria.</desc>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1500" height="126" rx="0" fill="#102a43" stroke="none" stroke-width="1.3"/>
+<rect x="52" y="25" width="28" height="4" rx="0" fill="#5bd1c5" stroke="none" stroke-width="1.3"/>
+<text x="92" y="34" font-size="18" font-weight="550" letter-spacing="0" fill="#b2d6de" text-anchor="start">SIGEM-Pyme  /  Arquitectura funcional</text>
+<text x="52" y="92" font-size="42" font-weight="700" letter-spacing="0" fill="white" text-anchor="start">Documentación tributaria</text>
+<text x="1446" y="55" font-size="26" font-weight="700" letter-spacing="0" fill="white" text-anchor="end">UML-06</text>
+<text x="1446" y="86" font-size="14" font-weight="700" letter-spacing="1.6" fill="#90ded4" text-anchor="end">EDICIÓN  ·  C3.1</text>
+<text x="52" y="164" font-size="20" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="start">El contador importa archivos locales, contrasta facturas con el RCV del período y obtiene evidencia documental.</text>
+<rect x="234" y="201" width="1213" height="660" rx="12" fill="#ffffff" stroke="#102a43" stroke-width="1.8"/>
+<text x="262" y="234" font-size="25" font-weight="700" letter-spacing="0" fill="#15344a" text-anchor="start">SIGEM-Pyme</text>
+<text x="1419" y="233" font-size="14" font-weight="700" letter-spacing="1.3" fill="#007b78" text-anchor="end">LÍMITE DEL SISTEMA</text>
+<path d="M133 550 L313 310 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 L313 430 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 L313 550 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 L313 670 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 550 L313 790 H337" fill="none" stroke="#466071" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="110" cy="521" r="12" fill="white" stroke="#007b78" stroke-width="3"/>
+<path d="M110 533 v35 m-23 -18 h46 M110 568 l-17 23 M110 568 l17 23" fill="none" stroke="#102a43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="110" y="619" font-size="17" font-weight="600" fill="#15344a" text-anchor="middle">Contador</text>
+<ellipse cx="547" cy="310" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="303" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-19</text>
+<text x="547" y="326" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Importar factura XML tipo 33</text>
+<ellipse cx="547" cy="430" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="423" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-20</text>
+<text x="547" y="446" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Importar el RCV desde CSV</text>
+<ellipse cx="547" cy="550" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="543" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-22</text>
+<text x="547" y="566" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Conciliar documentos</text>
+<path d="M833 531 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="546" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Comparación con el RCV</text>
+<text x="852" y="572" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Comparar totales e identificar diferencias o registros sin par.</text>
+<ellipse cx="547" cy="670" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="663" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-23</text>
+<text x="547" y="686" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Consultar y descargar DTE</text>
+<path d="M833 651 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="666" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Repositorio documental</text>
+<text x="852" y="692" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Consultar el detalle y descargar el XML disponible.</text>
+<ellipse cx="547" cy="790" rx="210" ry="42" fill="#f4f9fa" stroke="#102a43" stroke-width="1.8"/>
+<text x="547" y="783" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-26</text>
+<text x="547" y="806" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Exportar el CSV contable</text>
+<path d="M833 771 v41" fill="none" stroke="#71aaa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="852" y="786" font-size="20" font-weight="650" fill="#15344a" text-anchor="start">Salida académica</text>
+<text x="852" y="812" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Descargar la información del período seleccionado.</text>
+<ellipse cx="1165" cy="370" rx="210" ry="42" fill="#eef7f6" stroke="#007b78" stroke-width="1.8"/>
+<text x="1165" y="363" font-size="14" font-weight="700" fill="#007b78" text-anchor="middle">RF-21</text>
+<text x="1165" y="386" font-size="21" font-weight="550" fill="#15344a" text-anchor="middle">Validar el archivo</text>
+<path d="M757 310 L970 354" fill="none" stroke="#007b78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M959.5 357.2 L970 354 L961.6 346.9" fill="none" stroke="#007b78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="850" y="319" font-size="16" font-weight="600" fill="#007b78" text-anchor="middle">«include»</text>
+<path d="M757 430 L970 386" fill="none" stroke="#007b78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M961.6 393.1 L970 386 L959.5 382.8" fill="none" stroke="#007b78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="850" y="395" font-size="16" font-weight="600" fill="#007b78" text-anchor="middle">«include»</text>
+<text x="52" y="894" font-size="18" font-weight="700" fill="#007b78" text-anchor="start">Cómo leerla</text>
+<text x="177" y="894" font-size="18" font-weight="400" fill="#15344a" text-anchor="start">El perfil CSV del RCV es provisional y limita la conciliación. No hay conexión con el SII ni certificación tributaria.</text>
+<text x="177" y="920" font-size="17" font-weight="400" fill="#466071" text-anchor="start">Las asociaciones ilustran tareas habituales; no asignan permisos exclusivos al rol.</text>
+<path d="M52 942 H1448" fill="none" stroke="#c6d9dc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="52" y="971" font-size="16" font-weight="600" letter-spacing="0" fill="#466071" text-anchor="start">AIEP  ·  Proyecto de Especialidad</text>
+<text x="745" y="971" font-size="16" font-weight="400" letter-spacing="0" fill="#466071" text-anchor="middle">SIGEM-Pyme v2.0   /   Edición académica</text>
+<text x="1448" y="971" font-size="17" font-weight="700" letter-spacing="0" fill="#102a43" text-anchor="end">06 / 13</text>
+</svg>

@@ -1,0 +1,33 @@
+@startuml
+title UML-13 · Despliegue previsto
+left to right direction
+node "Equipo del usuario" <<device>> {
+  node "Navegador web" as WEB <<executionEnvironment>> {
+    artifact "SIGEM_front\nAplicación React en ejecución" as UI
+  }
+}
+node "Cloudflare Pages" as PAGES {
+  artifact "SIGEM_front\nHTML, CSS y JavaScript generados con Vite" as STATIC
+}
+package "Railway · ambiente dev" {
+  node "Servicio de API" as APP {
+    node "Node.js" as JS <<executionEnvironment>> {
+      artifact "SIGEM_back · API Express" as API
+    }
+  }
+  node "Servicio SIGEM" as DATA {
+    node "MySQL" as DB <<executionEnvironment>> {
+      artifact "Esquema y datos de SIGEM" as SCHEMA
+    }
+  }
+  node "Volumen persistente" as VOL <<storage>>
+  DB -- VOL : montaje
+}
+WEB -- PAGES : HTTPS · GET / y recursos estáticos
+WEB -- APP : HTTPS · /api
+APP -- DATA : SQL · red privada de Railway
+legend bottom
+  Topología prevista, pendiente de validación remota.
+  Sin acceso directo del frontend a MySQL ni integración con el SII.
+endlegend
+@enduml

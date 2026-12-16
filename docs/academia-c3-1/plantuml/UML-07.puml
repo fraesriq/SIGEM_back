@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-07 · Panel, reportes y configuración
+actor "Administrador" as A0
+rectangle "SIGEM-Pyme" {
+  usecase "RF-27\nConsultar indicadores" as RF27
+  usecase "RF-28\nExportar reportes" as RF28
+  usecase "RF-29\nConfigurar el negocio" as RF29
+}
+A0 -- RF27
+A0 -- RF28
+A0 -- RF29
+note right of RF27 : Revisar las métricas que habilitan los permisos del rol.
+note right of RF28 : Obtener datos de ventas, compras o inventario según el permiso.
+note right of RF29 : Actualizar datos del negocio y el plazo de alerta de vencimiento.
+caption Solo el rol ADMIN con el permiso correspondiente puede consultar o modificar la configuración del negocio.
+footer AIEP · Proyecto de Especialidad | SIGEM-Pyme v2.0 · Edición académica | 07 / 13
+@enduml

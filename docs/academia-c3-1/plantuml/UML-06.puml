@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-06 · Documentación tributaria
+actor "Contador" as A0
+rectangle "SIGEM-Pyme" {
+  usecase "RF-19\nImportar factura XML tipo 33" as RF19
+  usecase "RF-20\nImportar el RCV desde CSV" as RF20
+  usecase "RF-22\nConciliar documentos" as RF22
+  usecase "RF-23\nConsultar y descargar DTE" as RF23
+  usecase "RF-26\nExportar el CSV contable" as RF26
+  usecase "RF-21\nValidar el archivo" as RF21
+}
+A0 -- RF19
+A0 -- RF20
+A0 -- RF22
+A0 -- RF23
+A0 -- RF26
+RF19 ..> RF21 : <<include>>
+RF20 ..> RF21 : <<include>>
+note right of RF22 : Comparar totales e identificar diferencias o registros sin par.
+note right of RF23 : Consultar el detalle y descargar el XML disponible.
+note right of RF26 : Descargar la información del período seleccionado.
+caption El perfil CSV del RCV es provisional y limita la conciliación. No hay conexión con el SII ni certificación tributaria.
+footer AIEP · Proyecto de Especialidad | SIGEM-Pyme v2.0 · Edición académica | 06 / 13
+@enduml

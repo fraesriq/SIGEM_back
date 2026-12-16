@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title UML-02 · Seguridad y administración
+actor "Trabajador" as A0
+actor "Administrador" as A1
+rectangle "SIGEM-Pyme" {
+  usecase "RF-01\nIniciar y cerrar sesión" as RF1
+  usecase "RF-02\nAdministrar trabajadores" as RF2
+  usecase "RF-03\nControlar el acceso por rol" as RF3
+  usecase "RF-04\nConsultar la bitácora" as RF4
+}
+A0 -- RF1
+A1 -- RF2
+A1 -- RF3
+A1 -- RF4
+note right of RF1 : La cuenta identifica al trabajador y su empresa.
+note right of RF2 : Crear y actualizar trabajadores y asignar su rol.
+note right of RF3 : Consultar los permisos del rol, sin editar su matriz global.
+note right of RF4 : Revisar quién actuó, cuándo y sobre qué entidad.
+caption Un cambio de rol confirmado rige desde la siguiente petición protegida, sin iniciar otra sesión.
+footer AIEP · Proyecto de Especialidad | SIGEM-Pyme v2.0 · Edición académica | 02 / 13
+@enduml
