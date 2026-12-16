@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Vista general\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "Seguridad · UML-02\nRF-01 a RF-04" as n0
+usecase "Compras · UML-03\nRF-05 a RF-08" as n1
+usecase "Inventario · UML-04\nRF-09 a RF-13" as n2
+usecase "Ventas · UML-05\nRF-14, RF-15, RF-18" as n3
+usecase "Documentos · UML-06\nRF-19 a RF-23, RF-26" as n4
+usecase "Gestión · UML-07\nRF-27 a RF-29" as n5
+}
+actor "Personal con cuenta" as a0
+a0 -- n0
+actor "ADMINISTRATIVO" as a1
+a1 -- n1
+actor "BODEGA" as a2
+a2 -- n2
+actor "VENTAS" as a3
+a3 -- n3
+actor "CONTADOR" as a4
+a4 -- n4
+actor "ADMIN" as a5
+a5 -- n5
+caption Los perfiles ilustran usos habituales; el acceso efectivo depende de los permisos vigentes.
+footer UML-01  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

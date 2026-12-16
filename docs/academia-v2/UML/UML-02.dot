@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR,labelloc=t,label="SIGEM-Pyme | Seguridad y administración\nCasos de uso locales · C3",fontname="Helvetica"];
+node [style=filled,color="#24566B",fillcolor="#EAF4F6",fontname="Helvetica"];
+edge [color="#627C88"];
+subgraph cluster_sys { label="SIGEM-Pyme";
+n0 [shape=ellipse,label="CU-01\nSesión"];
+n1 [shape=ellipse,label="CU-02\nTrabajadores"];
+n2 [shape=ellipse,label="CU-03\nPermisos efectivos"];
+n3 [shape=ellipse,label="CU-04\nAuditoría"];
+}
+a0 [shape=plaintext,fillcolor=white,label="«actor»\nPersonal con cuenta"];
+a0 -> n0 [arrowhead=none];
+a1 [shape=plaintext,fillcolor=white,label="«actor»\nADMIN"];
+a1 -> n1 [arrowhead=none];
+a1 -> n2 [arrowhead=none];
+a1 -> n3 [arrowhead=none];
+caption [shape=plaintext,fillcolor=white,label="Los permisos efectivos se consultan en la base local. No se editan permisos globales de roles.\nUML-02  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3"];
+}

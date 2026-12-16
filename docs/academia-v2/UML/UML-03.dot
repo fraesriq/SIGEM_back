@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=LR,labelloc=t,label="SIGEM-Pyme | Compras y proveedores\nCasos de uso locales · C3",fontname="Helvetica"];
+node [style=filled,color="#24566B",fillcolor="#EAF4F6",fontname="Helvetica"];
+edge [color="#627C88"];
+subgraph cluster_sys { label="SIGEM-Pyme";
+n0 [shape=ellipse,label="CU-05\nProveedores"];
+n1 [shape=ellipse,label="CU-06 / CU-07\nConfirmar compra directa\ny registrar entrada de stock"];
+n2 [shape=ellipse,label="CU-08\nPago a proveedores"];
+}
+a0 [shape=plaintext,fillcolor=white,label="«actor»\nADMINISTRATIVO"];
+a0 -> n0 [arrowhead=none];
+a0 -> n1 [arrowhead=none];
+a0 -> n2 [arrowhead=none];
+caption [shape=plaintext,fillcolor=white,label="La confirmación registra la entrada: no existe una recepción posterior independiente.\nUML-03  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3"];
+}

@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Seguridad y administración\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "CU-01\nSesión" as n0
+usecase "CU-02\nTrabajadores" as n1
+usecase "CU-03\nPermisos efectivos" as n2
+usecase "CU-04\nAuditoría" as n3
+}
+actor "Personal con cuenta" as a0
+a0 -- n0
+actor "ADMIN" as a1
+a1 -- n1
+a1 -- n2
+a1 -- n3
+caption Los permisos efectivos se consultan en la base local. No se editan permisos globales de roles.
+footer UML-02  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Documentación tributaria\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "CU-19\nImportar XML tipo 33" as n0
+usecase "CU-20\nImportar RCV desde CSV" as n1
+usecase "CU-21\nValidar importación" as n2
+usecase "CU-22\nComparar totales" as n3
+usecase "CU-23\nRepositorio documental" as n4
+usecase "CU-26\nExportar CSV académico" as n5
+}
+actor "ADMINISTRATIVO" as a0
+a0 -- n0
+actor "Personal autorizado" as a1
+a1 -- n1
+a1 -- n2
+a1 -- n3
+a1 -- n4
+a1 -- n5
+caption Uso académico: comparación de totales, sin certificación tributaria ni conexión con el SII.
+footer UML-06  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

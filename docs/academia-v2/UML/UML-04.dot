@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=LR,labelloc=t,label="SIGEM-Pyme | Inventario\nCasos de uso locales · C3",fontname="Helvetica"];
+node [style=filled,color="#24566B",fillcolor="#EAF4F6",fontname="Helvetica"];
+edge [color="#627C88"];
+subgraph cluster_sys { label="SIGEM-Pyme";
+n0 [shape=ellipse,label="CU-09\nProductos"];
+n1 [shape=ellipse,label="CU-10\nStock total"];
+n2 [shape=ellipse,label="CU-11\nKardex"];
+n3 [shape=ellipse,label="CU-12\nAjuste físico"];
+n4 [shape=ellipse,label="CU-13\nAlertas de inventario"];
+}
+a0 [shape=plaintext,fillcolor=white,label="«actor»\nBODEGA"];
+a0 -> n0 [arrowhead=none];
+a0 -> n1 [arrowhead=none];
+a0 -> n2 [arrowhead=none];
+a0 -> n3 [arrowhead=none];
+a0 -> n4 [arrowhead=none];
+caption [shape=plaintext,fillcolor=white,label="Los perfiles ilustran usos habituales; el acceso efectivo depende de los permisos vigentes.\nUML-04  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3"];
+}

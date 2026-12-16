@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR,labelloc=t,label="SIGEM-Pyme | Panel y reportes\nCasos de uso locales · C3",fontname="Helvetica"];
+node [style=filled,color="#24566B",fillcolor="#EAF4F6",fontname="Helvetica"];
+edge [color="#627C88"];
+subgraph cluster_sys { label="SIGEM-Pyme";
+n0 [shape=ellipse,label="CU-27\nPanel de gestión"];
+n1 [shape=ellipse,label="CU-28\nReportes CSV"];
+n2 [shape=ellipse,label="CU-29\nConfiguración"];
+}
+a0 [shape=plaintext,fillcolor=white,label="«actor»\nPersonal autorizado"];
+a0 -> n0 [arrowhead=none];
+a0 -> n1 [arrowhead=none];
+a1 [shape=plaintext,fillcolor=white,label="«actor»\nADMIN"];
+a1 -> n2 [arrowhead=none];
+caption [shape=plaintext,fillcolor=white,label="Panel y reportes requieren el permiso correspondiente; no están reservados a un único rol.\nUML-07  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3"];
+}

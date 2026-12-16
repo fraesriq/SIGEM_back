@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=LR,labelloc=t,label="SIGEM-Pyme | Documentación tributaria\nCasos de uso locales · C3",fontname="Helvetica"];
+node [style=filled,color="#24566B",fillcolor="#EAF4F6",fontname="Helvetica"];
+edge [color="#627C88"];
+subgraph cluster_sys { label="SIGEM-Pyme";
+n0 [shape=ellipse,label="CU-19\nImportar XML tipo 33"];
+n1 [shape=ellipse,label="CU-20\nImportar RCV desde CSV"];
+n2 [shape=ellipse,label="CU-21\nValidar importación"];
+n3 [shape=ellipse,label="CU-22\nComparar totales"];
+n4 [shape=ellipse,label="CU-23\nRepositorio documental"];
+n5 [shape=ellipse,label="CU-26\nExportar CSV académico"];
+}
+a0 [shape=plaintext,fillcolor=white,label="«actor»\nADMINISTRATIVO"];
+a0 -> n0 [arrowhead=none];
+a1 [shape=plaintext,fillcolor=white,label="«actor»\nPersonal autorizado"];
+a1 -> n1 [arrowhead=none];
+a1 -> n2 [arrowhead=none];
+a1 -> n3 [arrowhead=none];
+a1 -> n4 [arrowhead=none];
+a1 -> n5 [arrowhead=none];
+caption [shape=plaintext,fillcolor=white,label="Uso académico: comparación de totales, sin certificación tributaria ni conexión con el SII.\nUML-06  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3"];
+}

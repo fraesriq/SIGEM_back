@@ -2,6 +2,14 @@
 
 API REST construida con Node.js, Express y MySQL. Requiere Node.js 20 o superior.
 
+## SIGEM-Pyme v2.0: por dónde empezar
+
+- Para integrar un cliente: [contrato de la API](docs/contrato-api-v2.md), con métodos, permisos, respuestas y cambios incompatibles.
+- Para preparar una copia local: [arquitectura, modelo de datos y requisitos de esquema](docs/arquitectura-y-datos-v2.md).
+- Para operar el minimarket: [manual de usuario](docs/manual-usuario-v2.md).
+
+Alcance acreditado: instalación local, 126/126 pruebas backend y 41/41 frontend (167 en total), seis recorridos, comprobación de tipos y compilación según la [validación C2.1](docs/validacion-c2-1.md). Esta edición documental no volvió a ejecutar el producto ni comprobó infraestructura remota. El perfil RCV es provisional; no hay homologación ni conexión al SII.
+
 ## Instalación
 
 1. Desde la raíz del repositorio, instala las dependencias:
@@ -11,14 +19,14 @@ API REST construida con Node.js, Express y MySQL. Requiere Node.js 20 o superior
    ```
 
 2. Copia `.env.example` a `.env` y configura MySQL. Genera dos claves **independientes** con `openssl rand -hex 32`: `JWT_SECRET` para las sesiones y `APPLICATION_JWT_SECRET` para las plataformas. No uses estas claves como secretos de cliente.
-3. Crea la base de datos indicada en `DB_NAME` y ejecuta `database/migrations/001_create_users_and_products.sql`.
+3. Prepara una base **local y desechable** con el DDL empresarial de solo estructura suministrado por separado, sus vistas y las migraciones 001–004 según sus [prerrequisitos](docs/arquitectura-y-datos-v2.md). La 001 solo crea dos tablas heredadas; no instala el dominio. La estructura no aprovisiona trabajadores, permisos ni datos comerciales.
 4. Inicia en desarrollo con `npm run dev`, o con `npm start`.
 
 El servidor escucha en `PORT` (3000 por defecto). Las rutas de negocio usan `/api`; el intercambio de credenciales usa `/oauth/token`.
 
 ## Administración de trabajadores
 
-El maestro empresarial es `usuario`, no la tabla heredada `users`. El inicio de sesión utiliza correo y contraseña sin selector de empresa. Antes de habilitar las escrituras se requiere el [índice único global sobre el correo](database/migrations/003_usuario_email_global.md). La migración no selecciona ni elimina cuentas duplicadas. No ha sido aplicada en Railway.
+El maestro empresarial es `usuario`, no la tabla heredada `users`. El inicio de sesión utiliza correo y contraseña sin selector de empresa. Antes de habilitar las escrituras se requiere el [índice único global sobre el correo](database/migrations/003_usuario_email_global.md). La migración no selecciona ni elimina cuentas duplicadas. Su estado en Railway no se verificó.
 
 | Ruta bajo `/api` | Permiso | Contrato |
 |---|---|---|
@@ -89,7 +97,7 @@ Cada cambio y su evento en `platform_audit` se confirman en la misma transacció
 
 **Compatibilidad con `/api/products`.** La tabla heredada `products` no distingue empresas. Las rutas de lectura, creación, actualización y eliminación siguen montadas, pero responden `403` a sesiones empresariales válidas sin leer ni modificar el catálogo. Un token de plataforma no es una sesión de usuario (`401`). El inventario de consumidores solo identificó documentación y pruebas heredadas, no llamadas desde el frontend de SIGEM. Los clientes externos que dependan del catálogo global ya no podrán usarlo.
 
-**Límite de esta revisión.** Las rutas con permisos, el perfil y el panel comprueban que el trabajador siga activo en la empresa del token. `/api/alertas` conserva su control anterior: filtra por la empresa del token, pero no vuelve a comprobar la cuenta. El cierre de sesión sigue siendo local al cliente; no revoca copias del JWT.
+**Autorización C2.1.** Las rutas con permisos, el perfil y el panel comprueban que el trabajador siga activo en la empresa del token. `/api/alertas`, incluido el marcado histórico, exige `inventario:ver` vigente. Las concesiones no se almacenan en caché en la API. El cierre de sesión sigue siendo local al cliente; no revoca copias del JWT. Véase el [perfil opcional de permisos](docs/permisos-vigentes.md).
 
 ## Estructura
 
@@ -97,7 +105,7 @@ Cada cambio y su evento en `platform_audit` se confirman en la misma transacció
 src/
   config/       configuración de entorno y pool MySQL
   middlewares/  autenticación, validación y manejo de errores
-  modules/      módulos de autenticación, usuarios y productos
+  modules/      identidad, administración, inventario, compras, ventas, documentos y gestión
   routes/       composición de rutas de la API
   utils/        logger y respuestas HTTP
   app.js        configuración de Express

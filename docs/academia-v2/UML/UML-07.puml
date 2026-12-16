@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Panel y reportes\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "CU-27\nPanel de gestión" as n0
+usecase "CU-28\nReportes CSV" as n1
+usecase "CU-29\nConfiguración" as n2
+}
+actor "Personal autorizado" as a0
+a0 -- n0
+a0 -- n1
+actor "ADMIN" as a1
+a1 -- n2
+caption Panel y reportes requieren el permiso correspondiente; no están reservados a un único rol.
+footer UML-07  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Inventario\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "CU-09\nProductos" as n0
+usecase "CU-10\nStock total" as n1
+usecase "CU-11\nKardex" as n2
+usecase "CU-12\nAjuste físico" as n3
+usecase "CU-13\nAlertas de inventario" as n4
+}
+actor "BODEGA" as a0
+a0 -- n0
+a0 -- n1
+a0 -- n2
+a0 -- n3
+a0 -- n4
+caption Los perfiles ilustran usos habituales; el acceso efectivo depende de los permisos vigentes.
+footer UML-04  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=LR,labelloc=t,label="SIGEM-Pyme | Arquitectura local\nComponentes del entorno validado · C3",fontname="Helvetica"];
+node [style=filled,color="#24566B",fillcolor="#EAF4F6",fontname="Helvetica"];
+edge [color="#627C88"];
+subgraph cluster_sys { label="Entorno local";
+n0 [shape=box,label="SPA\nInterfaz de usuario"];
+n1 [shape=box,label="API\nOperaciones y autorización"];
+n2 [shape=box,label="MySQL\nDatos y permisos vigentes"];
+}
+note [shape=plaintext,fillcolor=white,label="La API comprueba los permisos vigentes en MySQL."];
+n0 -> n1 [label="HTTP"];
+n1 -> n2 [label="SQL"];
+caption [shape=plaintext,fillcolor=white,label="La interfaz se actualiza por eventos. La infraestructura remota está prevista, no verificada.\nUML-08  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3"];
+}

@@ -1,0 +1,15 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Arquitectura local\nComponentes del entorno validado · C3
+rectangle "Entorno local" {
+component "SPA\nInterfaz de usuario" as n0
+component "API\nOperaciones y autorización" as n1
+component "MySQL\nDatos y permisos vigentes" as n2
+}
+note bottom of n1 : La API comprueba los permisos vigentes en MySQL.
+n0 --> n1 : HTTP
+n1 --> n2 : SQL
+caption La interfaz se actualiza por eventos. La infraestructura remota está prevista, no verificada.
+footer UML-08  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Ventas\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "CU-14\nConsumidor final" as n0
+usecase "CU-15\nVenta inmediata" as n1
+usecase "CU-18\nReferencia externa" as n2
+}
+actor "VENTAS" as a0
+a0 -- n0
+a0 -- n1
+a0 -- n2
+caption Los perfiles ilustran usos habituales; el acceso efectivo depende de los permisos vigentes.
+footer UML-05  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml

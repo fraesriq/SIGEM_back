@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam shadowing false
+title SIGEM-Pyme | Compras y proveedores\nCasos de uso locales · C3
+rectangle "SIGEM-Pyme" {
+usecase "CU-05\nProveedores" as n0
+usecase "CU-06 / CU-07\nConfirmar compra directa\ny registrar entrada de stock" as n1
+usecase "CU-08\nPago a proveedores" as n2
+}
+actor "ADMINISTRATIVO" as a0
+a0 -- n0
+a0 -- n1
+a0 -- n2
+caption La confirmación registra la entrada: no existe una recepción posterior independiente.
+footer UML-03  |  AIEP - PEV-801  |  SIGEM-Pyme v2.0  |  Cierre documental C3
+@enduml
