@@ -1,0 +1,5 @@
+﻿Fecha;Folio;Medio de pago;Total comercial;Ajuste de efectivo;Monto cobrado;Evidencia;Operador
+2026-12-15;701;;10.50;;;HISTORICO;adminA
+2026-12-15;1001;EFECTIVO;126.00;4;130;REGISTRADO;adminA
+2026-12-15;1002;TARJETA;126.00;0;126;REGISTRADO;adminA
+2026-12-15;1003;TRANSFERENCIA;126.00;0;126;REGISTRADO;adminA

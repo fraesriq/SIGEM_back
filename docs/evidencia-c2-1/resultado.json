@@ -1,0 +1,195 @@
+{
+  "origen": "2026-12-16T02:11:28.983Z",
+  "eventos": [
+    {
+      "ms": 6896.99,
+      "accion": "Revocación confirmada en MySQL (fixture)"
+    },
+    {
+      "ms": 6903.545,
+      "accion": "GET documentos posrevocación",
+      "instancia": 3038,
+      "inicio_ms": 6897.005,
+      "confirmacion_ms": 6896.946,
+      "diferencia_ms": 0.059,
+      "estado": 403
+    },
+    {
+      "ms": 6914.051,
+      "accion": "GET documentos posrevocación",
+      "instancia": 3039,
+      "inicio_ms": 6903.557,
+      "confirmacion_ms": 6896.946,
+      "diferencia_ms": 6.611,
+      "estado": 403
+    },
+    {
+      "ms": 8641.565,
+      "accion": "403 de la UI: sin menú, vista ni datos; URL directa denegada, sin ciclo de perfiles",
+      "consultasEstables": 8
+    },
+    {
+      "ms": 8644.008,
+      "accion": "Concesión confirmada en MySQL (fixture)"
+    },
+    {
+      "ms": 8659.268,
+      "accion": "GET documentos posconcesión",
+      "instancia": 3038,
+      "inicio_ms": 8649.385,
+      "confirmacion_ms": 8643.99,
+      "estado": 200
+    },
+    {
+      "ms": 8668.577,
+      "accion": "GET documentos posconcesión",
+      "instancia": 3039,
+      "inicio_ms": 8659.282,
+      "confirmacion_ms": 8643.99,
+      "estado": 200
+    }
+  ],
+  "escenarios": {
+    "E1": {
+      "rolReasignado": 403,
+      "cuentaDesactivada": 401,
+      "auditoria": [
+        {
+          "accion": "CAMBIAR_ROL",
+          "usuario_id": 16
+        },
+        {
+          "accion": "DESACTIVAR_CUENTA",
+          "usuario_id": 16
+        }
+      ],
+      "sesionesMismoTrabajador": 2,
+      "perfilesChromeAislados": 2,
+      "mismaSesionHastaBaja": true
+    },
+    "E2": {
+      "total": 238,
+      "saldo": 0,
+      "stock": 4,
+      "inventarioInvariableAlPagar": "4eadfb85f873f05cd3166bf4eaf3cf16a9ef5021f72719e05f993ed7c3e3593c"
+    },
+    "E2-permisos-mixtos": {
+      "consultaSecundariaInventario": 403,
+      "historialComprasVisible": true,
+      "menuCompras": true,
+      "menuInventario": false,
+      "formularioSinProductosNoMontado": true,
+      "urlInventario": "sin-acceso",
+      "sinCiclo": true,
+      "formularioRecuperadoTrasConcesion": true
+    },
+    "E3": {
+      "ventas": [
+        [
+          126,
+          4,
+          130,
+          70
+        ],
+        [
+          126,
+          0,
+          126,
+          null
+        ],
+        [
+          126,
+          0,
+          126,
+          null
+        ]
+      ],
+      "stock": 2.5,
+      "salidas": 3,
+      "cuentasPorCobrar": 0
+    },
+    "E4": {
+      "stockContado": 4,
+      "alertasPlazo7": 2,
+      "alertasPlazo0": 1,
+      "loteAgotadoExcluido": true
+    },
+    "E5": {
+      "documentos": 4,
+      "filas": 7,
+      "comercialInvariable": "94c53f3b421fd685a5eca7088f694824bb2eb89f7ab91c1079b5ba20d1ec565e"
+    },
+    "E6": {
+      "ventas": 388.5,
+      "compras": 357,
+      "margen": 302,
+      "filas": {
+        "ventas": 4,
+        "compras": 2,
+        "inventario": 1
+      },
+      "exportacionesAuditadas": 4,
+      "archivos": {
+        "8101.xml": "f07c8051436253fa91269e5d5eb4a7eaa4c057b821e0e5db0f0d716c698dccb4",
+        "compras-2026-12-15-2026-12-15.csv": "7f8ac1ab2de1af4f85f9558d9e943be70fdea75ddab41f84e5a9126fcac69fbb",
+        "inventario.csv": "14159cdc98670548abb9f8a45cbc4bfaefa8e3ed3c76f0407586769da9fbce18",
+        "tributario-2026-12.csv": "6d0888de659da1a0af96602ab43f0f76f84ddb1d183c0d3631e02220dfd961ab",
+        "ventas-2026-12-15-2026-12-15.csv": "b4d6027597ff36bf2cf537455a8e3774f05a7f54a8755968096362c8adb56646"
+      }
+    }
+  },
+  "chrome": "Chrome/160.0.8195.19",
+  "impacto_local": {
+    "comparaciones": 20,
+    "usuariosEnLoopback": {
+      "base": {
+        "requests": 30,
+        "sqlPerRequest": 2,
+        "p50_ms": 3.525,
+        "p95_ms": 4.34
+      },
+      "back": {
+        "requests": 30,
+        "sqlPerRequest": 3,
+        "p50_ms": 3.223,
+        "p95_ms": 5.543
+      }
+    }
+  },
+  "pruebas": {
+    "backend": 126,
+    "frontend": 41,
+    "omitidas": 0,
+    "typecheck": 0,
+    "build": 0,
+    "bundle_kB": 875.69,
+    "gzip_kB": 260.28
+  },
+  "candidatos": {
+    "SIGEM_back": {
+      "base": "cb6ee6e50f6be761fd5953cc535fc4d9f2a097e3",
+      "sha256": {
+        "src/middlewares/permission.middleware.js": "3b8939a857d18a2d05f95bca3e3e6ad59cff37b857eadb617bf658aee732d28b",
+        "src/modules/users/users.controller.js": "aded91b810e24dafe2ab22af7ea866214533bfa258d6f8b19a8d8969fffe5056",
+        "tests/c21-permisos.test.js": "70b6ef61f9a75ed1df301718f54c659fad0bfd1bcf44c94f78ced7b33e8aaaa1",
+        "tests/access-control.test.js": "f0cb6fc13a9bd47266c22922a3ea32a1c26f3b41ec70169b87315a8b2c4a33f6",
+        "docs/permisos-vigentes.md": "69a59aef22427b4818cdf0f15f3be19efb61d04841bdd44e0098f41cf686264d"
+      }
+    },
+    "SIGEM_front": {
+      "base": "cfe5a2fcafa81853130ec818596167e3aa5cc6ae",
+      "sha256": {
+        "src/context/AuthContext.tsx": "a94f823d97e0bc175646ae13abde726dc7cfe4bafc9421633abdb315229e4fd6",
+        "src/context/effectiveSession.ts": "361936439ef0244f7c8beb3672d79ddd86f9efea56ea22f198e4b327610d7d03",
+        "src/modules/admin/components/UsersTable.tsx": "17f9d82dc1ac16bbaff1302603b91288e0362a4928b56de039c44a30fffc1205",
+        "src/modules/auth/services/auth.service.ts": "02f988f10269473f6d68b954b92fff5beceba6eb492633e7795b60d25da12fe2",
+        "src/modules/purchases/components/DirectPurchases.tsx": "61d0ce34a8691051548170faf89780427087857301ce60e21fc488cf3d35290b",
+        "src/router/ProtectedRoute.tsx": "77211c44e0e6ff68d0329f96aae2e24652d78426b94630a6d383713f19cea766",
+        "src/services/api.ts": "c0f4a2ab08e078db674d83fa52d05c32a53c5c1f94fdd422bf5ae3b35d9dc1cd",
+        "tests/effective-session.test.ts": "54dde50e4efea942d47b30681051398de17012e664a115c446beccc2d25deef3",
+        "tests/mixed-access.test.ts": "387318937c8cf9b239947b6a57b776145c6ee87e34756cba16744e028fbe49b8",
+        "tests/session.test.ts": "e0c5b384668044783dbe4ba68fa52ad046706b49bfe2008ddd48993c5b55979c"
+      }
+    }
+  }
+}

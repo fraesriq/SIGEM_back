@@ -40,7 +40,6 @@ function fixture(t, rol = 'ADMIN', empresaId = 17) {
     id === usuario.id && empresa === usuario.empresaId ? { ...usuario, passwordHash: 'no-publicar' } : null);
   const list = t.mock.method(users, 'findAll', async empresa => [{ empresaId: empresa }]);
   const queries = t.mock.method(pool, 'execute', async (sql, params) => {
-    if (sql.includes('FROM rol r')) return [roles[params[0]].map(modulo => ({ permiso: `${modulo}:ver` }))];
     if (sql.includes('FROM rol_permiso rp')) {
       assert.equal(params[0], usuario.rolId);
       return [roles[usuario.rol].map(modulo => ({ permiso: `${modulo}:ver` }))];

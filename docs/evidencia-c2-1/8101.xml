@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DTE version="1.0"><Documento ID="F8101"><Encabezado>
+<IdDoc><TipoDTE>33</TipoDTE><Folio>8101</Folio><FchEmis>2026-12-10</FchEmis></IdDoc>
+<Emisor><RUTEmisor>3-5</RUTEmisor><RznSoc>Proveedor sintético</RznSoc></Emisor>
+<Receptor><RUTRecep>1-9</RUTRecep><RznSocRecep>Local sintético</RznSocRecep></Receptor>
+<Totales><MntNeto>100</MntNeto><MntExe>6.50</MntExe><IVA>19</IVA><MntTotal>125.50</MntTotal></Totales></Encabezado>
+<Detalle><NroLinDet>1</NroLinDet><NmbItem>Té &amp; café</NmbItem><QtyItem>1.250</QtyItem><PrcItem>80</PrcItem><MontoItem>100</MontoItem></Detalle>
+<Detalle><NroLinDet>2</NroLinDet><NmbItem>Exento</NmbItem><QtyItem>1</QtyItem><PrcItem>6.50</PrcItem><MontoItem>6.50</MontoItem></Detalle>
+</Documento></DTE>

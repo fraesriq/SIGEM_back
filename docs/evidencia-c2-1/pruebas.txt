@@ -1,0 +1,155 @@
+ok 1 - ADMIN: el panel solo entrega los indicadores permitidos de su empresa
+ok 2 - ADMINISTRATIVO: el panel solo entrega los indicadores permitidos de su empresa
+ok 3 - BODEGA: el panel solo entrega los indicadores permitidos de su empresa
+ok 4 - VENTAS: el panel solo entrega los indicadores permitidos de su empresa
+ok 5 - CONTADOR: el panel solo entrega los indicadores permitidos de su empresa
+ok 6 - un cambio de rol se aplica al mismo token; /me no requiere usuarios:ver
+ok 7 - el token anterior no sirve después de activo
+ok 8 - el token anterior no sirve después de empresaId
+ok 9 - ninguna operación de productos globales llega a persistencia
+ok 10 - GET /api/health returns the API status
+ok 11 - unknown routes return 404
+ok 12 - el perfil efectivo conserva el contrato de login sin alterar el perfil por defecto
+ok 13 - dos sesiones del mismo rol observan la revocación y la restitución confirmadas
+    ok 1 - la dirección admite 200 caracteres Unicode, no 201
+    ok 2 - las altas concurrentes respetan la clave única por empresa
+ok 14 - límites del catálogo
+ok 15 - --help alone documents the lifecycle without connecting
+ok 16 - --help mixed with other arguments is a usage error
+ok 17 - -h alone documents the lifecycle without connecting
+ok 18 - -h mixed with other arguments is a usage error
+ok 19 - MySQL administration controls platform access and audits committed changes
+ok 20 - only a registered platform may request a token; register still requires it
+ok 21 - login against usuario returns the shape the front expects
+ok 22 - inactive or blocked users cannot log in
+ok 23 - an application token is not a user session
+    ok 1 - catálogo del POS, categorías y saldos independientes del maestro
+    ok 2 - validación estricta, permisos efectivos y rollback de auditoría
+ok 24 - RF09
+ok 25 - proveedores: permisos, identidad tributaria y edición transaccional
+ok 26 - RF12: un conteo por producto; decimales, permisos y conflictos sin escrituras
+ok 27 - RF12: identidad de bodega, stock dividido y versión BIGINT sin pérdida
+ok 28 - RF12: lotes, vencidos primero, cobertura insuficiente y rollback de auditoría
+ok 29 - RF12: stock distribuido no bloquea otros productos ni reemplaza el conteo histórico
+ok 30 - POS conserva sus mensajes; el DDL real no permite lotes sin fecha
+ok 31 - compra directa: confirmación, recepción y obligación atómicas
+ok 32 - POS uses the tenant warehouse and consumes valid fractional lots in FEFO order
+ok 33 - purchase and POS serialize opposite product orders; failed audits leave every business table unchanged
+ok 34 - El cálculo usa precios del negocio, conserva centavos y milésimas y no registra operaciones
+ok 35 - La confirmación anónima persiste importes, folio, kardex y consumo de lote en los tres medios
+ok 36 - El POS rechaza datos no admitidos, cobros obsoletos y faltantes sin modificar la operación
+ok 37 - El permiso vigente del operador se aplica al cálculo y al cobro con el mismo token
+ok 38 - Resumen de cobros distingue evidencia, fechas, medios de pago y empresas sin duplicar ventas
+ok 39 - Resumen de cobros valida el periodo y exige ambos permisos efectivos
+    ok 1 - ambos libros, ambos faltantes y centavos; no persiste el resultado
+    ok 2 - valida el período y exige permiso efectivo
+    ok 3 - las identidades ambiguas o fiscalmente ajenas no concilian
+ok 40 - comparación tributaria de solo lectura
+ok 41 - el rechazo sin multipart identifica el formato de la ruta reconocida
+    ok 1 - detalle ordenado con folio y decimales exactos
+    ok 2 - listado conserva contrapartes locales y no expone nombres ajenos
+    ok 3 - XML original: bytes y nombre de descarga
+    ok 4 - acceso efectivo y documentos de otra empresa
+    ok 5 - conciliación conserva registros y compara solo documentos de su empresa
+ok 42 - repositorio tributario: lecturas por empresa
+ok 43 - XML: carga concurrente única, conservación de bytes y montos, emisores y direcciones independientes
+ok 44 - XML: permisos, pertenencia, errores persistentes y límites antes de aceptar archivos
+ok 45 - XML: un fallo de auditoría revierte archivo, errores, documento y detalles
+ok 46 - XML: dos folios grandes consecutivos del mismo emisor son identidades distintas
+ok 47 - XML: el servidor exige un solo archivo y rechaza otros tipos de cuerpo antes de procesarlos
+ok 48 - XML: un período explícito contradictorio no incorpora ni bloquea la factura
+ok 49 - S2/S3/S5: conserva el original y no recalcula el total
+ok 50 - S2/S5/S6: vacío
+ok 51 - S2/S5/S6: truncado
+ok 52 - S2/S5/S6: tipo
+ok 53 - S2/S5/S6: folio cero
+ok 54 - S2/S5/S6: otra línea repetida
+ok 55 - S2/S5/S6: fecha inexistente
+ok 56 - S2/S5/S6: sin receptor
+ok 57 - S2/S5/S6: cantidad cero
+ok 58 - S2/S5/S6: límite
+ok 59 - S2/S5/S6: instrucción inerte
+ok 60 - la plantilla de COMPRA es un detalle sintético importable con y sin BOM
+ok 61 - la plantilla de VENTA es un detalle sintético importable con y sin BOM
+ok 62 - numera registros lógicos, conserva comillas y saltos internos y separa errores
+ok 63 - acepta límites exactos de folio, texto, fecha bisiesta e importes sin redondeo
+ok 64 - informa el campo rechazado sin exponer valores ni descartar el registro válido
+ok 65 - rechaza el archivo completo ante errores de perfil, sintaxis, codificación y límites
+ok 66 - el error de sintaxis tras un campo multilínea identifica el registro sin incluir datos
+ok 67 - RCV: carga parcial, concurrencia, agregados, ambos libros y auditoría sin efectos comerciales
+ok 68 - RCV: el contenido repetido no oculta conflictos ni sobrescribe importes y respeta la empresa
+ok 69 - RCV: permisos efectivos, plantillas, archivo inválido, período y fallo transaccional
+ok 70 - RCV: corrige el contexto de un archivo sin borrar el intento previo; no cuenta agregados de otra empresa
+ok 71 - extrae los campos sin recalcular y conserva los bytes con BOM y CRLF
+ok 72 - acepta los máximos de almacenamiento y múltiples líneas diferentes
+ok 73 - rechaza sintaxis, declaraciones y codificación fuera del perfil
+ok 74 - exige rutas únicas sin campos ajenos, envoltorios ni mezcla de espacios de nombres
+ok 75 - valida presencia, identidad, calendario, escala y rango de cada detalle
+ok 76 - aplica límites antes de entregar datos
+ok 77 - El stock bajo cambia tras comprar y vender y suma solo bodegas de la empresa
+ok 78 - El plazo incluye hoy y el último día; excluye lotes agotados y asociaciones cruzadas
+ok 79 - El historial no genera avisos; marcar leído exige permiso vigente, tipo y referencias de la empresa
+ok 80 - RF29: ficha por empresa, plazo vigente y contrato histórico de parámetros
+ok 81 - RF29: rechaza campos no autorizados y valores fuera de rango sin cambios
+ok 82 - RF29: rol administrador, cuenta y permisos vigentes incluso con la misma sesión
+ok 83 - RF29: fallo de auditoría revierte ficha y plazo sin registrar el intento
+ok 84 - una compra gratuita pendiente se cierra una vez sin inventar un pago
+ok 85 - liquidación concurrente de una compra T3: una sola operación sin alterar la compra ni el inventario
+ok 86 - conserva cuentas históricas; no liquida parciales, anuladas o cuentas con pagos previos
+ok 87 - permiso efectivo, revalidación, aislamiento y contrato estricto de pago
+ok 88 - el fallo de auditoría revierte el pago y el saldo
+ok 89 - RF-03: los cambios de permisos de T6 se aplican en la siguiente petición de la misma sesión
+ok 90 - el 1 de marzo el lote del 29 de febrero está vencido y el de hoy aún no
+ok 91 - la ficha inválida se rechaza antes de iniciar su transacción
+ok 92 - el archivo conserva texto multilínea, escala decimal, negativos y encabezados vacíos
+ok 93 - El panel distingue las operaciones del período, los saldos vigentes y las alertas
+ok 94 - El panel valida el mes y observa las revocaciones del mismo rol sin renovar el token
+ok 95 - ventas: evidencia sin duplicados, extremos inclusivos e histórico sin importes inventados
+ok 96 - compras: conserva referencia, condición en origen, saldo actual y compras gratuitas
+ok 97 - inventario: cantidades exactas por producto y unidad, bodegas propias y umbral estricto
+ok 98 - valida fechas y exige ambos permisos vigentes antes de exportar
+ok 99 - una venta con receptores discrepantes conserva una sola identidad fiscal; las compras conservan su emisor
+    ok 1 - una fila por identidad, sin inventar precedencia, y CSV equivalente
+    ok 2 - mes obligatorio, períodos vacíos y aislamiento por empresa
+    ok 3 - ambos permisos y cuenta activa en cada petición con el mismo token
+ok 100 - exportación contable provisional
+    ok 1 - ambiguous login rejects both identities without attributing an attempt
+    ok 2 - migration refuses duplicates without altering either account
+    ok 3 - migration adds global uniqueness without replacing the tenant key
+    ok 4 - authorized /productos reads the inventory view
+    ok 5 - /dashboard projects only the permitted sales or inventory fields
+    ok 6 - same- and cross-company duplicates return identical conflicts on create and edit
+    ok 7 - simultaneous creates across tenants persist a single worker
+    ok 8 - authorized worker lifecycle is tenant scoped, hashed and audited by category
+    ok 9 - concurrent basic and role patches both persist on the same worker
+    ok 10 - audit failure rolls back creation and edits
+ok 101 - worker administration on the disposable loopback MySQL daemon
+# tests 126
+# pass 126
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31149.936219
+front-final
+ ✓ tests/effective-session.test.ts (4 tests) 21ms
+ ✓ tests/validators.test.ts (3 tests) 6ms
+ ✓ tests/pos-cantidades.test.ts (3 tests) 6ms
+ ✓ tests/workers.test.ts (3 tests) 12ms
+ ✓ tests/operations.test.ts (2 tests) 11ms
+ ✓ tests/catalog.test.ts (3 tests) 16ms
+ ✓ tests/pos.test.ts (4 tests) 13ms
+ ✓ tests/documentos.test.ts (2 tests) 52ms
+ ✓ tests/exportaciones.test.ts (2 tests) 15ms
+ ✓ tests/rcv.test.ts (3 tests) 55ms
+ ✓ tests/gestion.test.ts (3 tests) 11ms
+ ✓ tests/mixed-access.test.ts (1 test) 52ms
+ ✓ tests/session.test.ts (8 tests) 71ms
+ Test Files  13 passed (13)
+      Tests  41 passed (41)
+types
+> tsc --noEmit
+build
+dist/assets/index-BQH6N5VW.js               875.69 kB │ gzip: 260.28 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+✓ built in 4.29s
