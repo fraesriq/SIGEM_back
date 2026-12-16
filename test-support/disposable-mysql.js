@@ -62,14 +62,16 @@ async function openFixture(t) {
   pool = require('../src/config/database');
   server = require('../src/app').listen(0, '127.0.0.1');
   await once(server, 'listening');
-  const request = async (method, path, body, token) => {
-    const res = await fetch(`http://127.0.0.1:${server.address().port}/api/${path}`, {
+  const requestRaw = (method, path, body, token) =>
+    fetch(`http://127.0.0.1:${server.address().port}/api/${path}`, {
       method, headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
       body: JSON.stringify(body)
     });
+  const request = async (method, path, body, token) => {
+    const res = await requestRaw(method, path, body, token);
     return { status: res.status, body: await res.json() };
   };
-  return { db, query, request };
+  return { db, query, request, requestRaw };
 }
 
 module.exports = { openFixture };

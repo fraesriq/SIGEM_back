@@ -64,10 +64,12 @@ test('worker administration on the disposable loopback MySQL daemon', {
     const sales = await request('GET', 'dashboard', undefined, a);
     assert.equal(sales.status, 200);
     assert.deepEqual(Object.keys(sales.body.data).sort(),
-      ['ventasHoy', 'ventasAyer', 'margenMes', 'margenPct', 'porCobrar', 'porCobrarVencido', 'ventasSemana'].sort());
+      ['ventasHoy', 'ventasAyer', 'margenMes', 'margenPct', 'porCobrar', 'porCobrarVencido', 'ventasSemana',
+       'periodo', 'ventasPeriodo', 'margenPeriodo', 'margenPctPeriodo'].sort());
     const inventory = await request('GET', 'dashboard', undefined, editor);
     assert.equal(inventory.status, 200);
-    assert.deepEqual(inventory.body.data, { bajoMinimo: 1, sobrestock: 0 });
+    assert.deepEqual(inventory.body.data, { periodo:sales.body.data.periodo, bajoMinimo:0, sobrestock:0,
+      lotesProximos:0, lotesVencidos:0 }); // Stock cero igual al mínimo cero: no hay aviso.
   });
   await t.test('same- and cross-company duplicates return identical conflicts on create and edit', async () => {
     const outcomes = [

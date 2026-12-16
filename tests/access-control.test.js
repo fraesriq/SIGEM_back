@@ -27,23 +27,35 @@ const roles = {
   CONTADOR: ['ventas', 'compras', 'inventario', 'documentos']
 };
 const campos = {
-  ventas: ['ventasHoy', 'ventasAyer', 'margenMes', 'margenPct', 'porCobrar', 'porCobrarVencido', 'ventasSemana'],
-  compras: ['comprasMes', 'porPagar'],
-  inventario: ['bajoMinimo', 'sobrestock'],
+  ventas: ['ventasHoy', 'ventasAyer', 'margenMes', 'margenPct', 'porCobrar', 'porCobrarVencido', 'ventasSemana', 'ventasPeriodo', 'margenPeriodo', 'margenPctPeriodo'],
+  compras: ['comprasMes', 'porPagar', 'comprasPeriodo'],
+  inventario: ['bajoMinimo', 'sobrestock', 'lotesProximos', 'lotesVencidos'],
   documentos: ['rcvConciliados', 'rcvTotal', 'periodoRcv']
 };
 
 function fixture(t, rol = 'ADMIN', empresaId = 17) {
-  const usuario = { id: 31, empresaId, rol, activo: 1 };
+  const usuario = { id: 31, empresaId, rol, rolId: Object.keys(roles).indexOf(rol) + 1, activo: 1 };
   const token = jwt.sign({ ...usuario }, process.env.JWT_SECRET);
   const lookup = t.mock.method(users, 'findById', async (id, empresa) =>
     id === usuario.id && empresa === usuario.empresaId ? { ...usuario, passwordHash: 'no-publicar' } : null);
   const list = t.mock.method(users, 'findAll', async empresa => [{ empresaId: empresa }]);
   const queries = t.mock.method(pool, 'execute', async (sql, params) => {
     if (sql.includes('FROM rol r')) return [roles[params[0]].map(modulo => ({ permiso: `${modulo}:ver` }))];
+    if (sql.includes('FROM rol_permiso rp')) {
+      assert.equal(params[0], usuario.rolId);
+      return [roles[usuario.rol].map(modulo => ({ permiso: `${modulo}:ver` }))];
+    }
+    if (sql.includes('SELECT e.razon_social')) {
+      assert.deepEqual(params, ['dias_alerta_vencimiento', empresaId]);
+      return [[{ diasAlertaVencimiento: '7' }]];
+    }
+    if (sql.includes("'STOCK_MINIMO' AS tipo")) {
+      assert.deepEqual(params.slice(0, 2), [empresaId, empresaId]);
+      return [Array.from({ length: empresaId }, (_, id) => ({ id, tipo: 'STOCK_MINIMO' }))];
+    }
     if (sql.includes('FROM products')) return [[]];
-    assert.match(sql, /empresa_id = \?/);
-    assert.equal(params[0], empresaId);
+    assert.match(sql, /empresa_id\s*=\s*\?/);
+    assert.equal(params[sql.includes('FROM cuenta_por_cobrar cc') ? 1 : 0], empresaId);
     return [[{ total: empresaId, bajo: empresaId, periodo: '2026-01' }]];
   });
   return { usuario, token, lookup, list, queries };
@@ -63,7 +75,7 @@ for (const [rol, modulos] of Object.entries(roles)) {
     const { token, usuario } = fixture(t, rol, rol === 'BODEGA' ? 29 : 17);
     const { status, body } = await request('/dashboard?empresaId=99', token);
     assert.equal(status, 200);
-    assert.deepEqual(Object.keys(body.data).sort(), modulos.flatMap(m => campos[m] || []).sort());
+    assert.deepEqual(Object.keys(body.data).sort(), ['periodo', ...modulos.flatMap(m => campos[m] || [])].sort());
     assert.equal(body.data.bajoMinimo, usuario.empresaId);
     if (modulos.includes('ventas')) assert.equal(body.data.ventasSemana.length, 7);
   });
@@ -75,6 +87,7 @@ test('un cambio de rol se aplica al mismo token; /me no requiere usuarios:ver', 
     status: 200, body: { success: true, data: [{ empresaId: 17 }] }
   });
   usuario.rol = 'BODEGA';
+  usuario.rolId = Object.keys(roles).indexOf(usuario.rol) + 1;
   for (const path of ['/users', '/usuarios']) {
     assert.deepEqual(await request(path, token), rechazo(403, 'No tienes permiso para esta acción'));
   }

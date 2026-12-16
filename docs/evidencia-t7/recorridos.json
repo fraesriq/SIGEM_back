@@ -1,0 +1,102 @@
+{
+  "archivos": [
+    {
+      "file": "ventas-2026-12-01-2026-12-15.csv",
+      "bytes": 315,
+      "sha256": "b4d6027597ff36bf2cf537455a8e3774f05a7f54a8755968096362c8adb56646",
+      "registros": 4,
+      "encabezados": [
+        "Fecha",
+        "Folio",
+        "Medio de pago",
+        "Total comercial",
+        "Ajuste de efectivo",
+        "Monto cobrado",
+        "Evidencia",
+        "Operador"
+      ]
+    },
+    {
+      "file": "compras-2026-12-01-2026-12-15.csv",
+      "bytes": 289,
+      "sha256": "126d049feb677e6f941797527c9f4b474560bc881b29133ec2641d35e8ba30a4",
+      "registros": 3,
+      "encabezados": [
+        "Fecha",
+        "Referencia",
+        "Proveedor",
+        "Importe",
+        "Condición en origen",
+        "Estado de pago",
+        "Saldo pendiente"
+      ]
+    },
+    {
+      "file": "inventario.csv",
+      "bytes": 159,
+      "sha256": "097350aef5a8ea13a42956b739180c2fd183ea992e96f42c14ca9eeb197f0c16",
+      "registros": 2,
+      "encabezados": [
+        "ID de producto",
+        "Código",
+        "Nombre",
+        "Unidad",
+        "Stock vigente",
+        "Stock mínimo",
+        "Stock bajo"
+      ]
+    },
+    {
+      "file": "tributario-2026-12.csv",
+      "bytes": 911,
+      "sha256": "a1ad5133bf2839be23ee291b5b140ea6a7bf7896887a4f0b3fe2e75b92ff36c6",
+      "registros": 7,
+      "encabezados": [
+        "Libro",
+        "Tipo",
+        "Folio",
+        "RUT empresa",
+        "RUT contraparte",
+        "Fecha XML",
+        "Fecha RCV",
+        "ID XML",
+        "ID RCV",
+        "Estado",
+        "Neto",
+        "Exento",
+        "IVA",
+        "Total",
+        "Neto XML",
+        "Exento XML",
+        "IVA XML",
+        "Total XML",
+        "Neto RCV",
+        "Exento RCV",
+        "IVA RCV",
+        "Total RCV",
+        "Observación"
+      ]
+    }
+  ],
+  "chrome": "Chrome/160.0.8195.19",
+  "panel": {
+    "hoy": "2026-12-15",
+    "ventasComerciales": 388.5,
+    "compras": 160.65,
+    "saldoAntes": 148.75,
+    "saldoDespues": 0,
+    "stockBajo": [
+      1,
+      0
+    ],
+    "proximos": 1,
+    "vencidos": 1
+  },
+  "tributario": {
+    "xml": 4,
+    "rcv": 5,
+    "identidades": 6,
+    "antes": "3f3efcc95dea1f8e6896d835ab78e8fac053a267c72c9450f20fc6da883eace8",
+    "despues": "3f3efcc95dea1f8e6896d835ab78e8fac053a267c72c9450f20fc6da883eace8"
+  }
+}

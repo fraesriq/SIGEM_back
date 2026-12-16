@@ -1,0 +1,4 @@
+﻿Fecha;Referencia;Proveedor;Importe;Condición en origen;Estado de pago;Saldo pendiente
+2026-12-15;OC-0001;"Proveedor; Test";11.90;PAGADA;PAGADA;0.00
+2026-12-15;OC-0002;"Proveedor; Test";0.00;PENDIENTE;PENDIENTE;0.00
+2026-12-15;OC-0003;"Proveedor; Test";148.75;PENDIENTE;PAGADA;0.00

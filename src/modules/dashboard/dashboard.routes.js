@@ -1,22 +1,18 @@
 const express = require('express');
 const { authenticate, requireCurrentUser } = require('../../middlewares/auth.middleware');
-const { permisosDeRol } = require('../../middlewares/permission.middleware');
-const { success } = require('../../utils/response');
+const users = require('../users/users.repository');
+const { success, failure } = require('../../utils/response');
 const repo = require('./dashboard.repository');
 
 const router = express.Router();
-const grupos = {
-  'ventas:ver': ['ventasHoy', 'ventasAyer', 'margenMes', 'margenPct', 'porCobrar', 'porCobrarVencido', 'ventasSemana'],
-  'compras:ver': ['comprasMes', 'porPagar'],
-  'inventario:ver': ['bajoMinimo', 'sobrestock'],
-  'documentos:ver': ['rcvConciliados', 'rcvTotal', 'periodoRcv']
-};
 router.get('/', authenticate, requireCurrentUser, async (req, res) => {
-  const permisos = await permisosDeRol(req.user.rol);
-  const campos = Object.entries(grupos).flatMap(([permiso, keys]) => permisos.has(permiso) ? keys : []);
-  if (!campos.length) return success(res, {});
-  const data = await repo.getDashboard(req.user.empresaId);
-  return success(res, Object.fromEntries(campos.map(key => [key, data[key]])));
+  const { periodo } = req.query;
+  if (periodo !== undefined && (typeof periodo !== 'string' || periodo.length !== 7 ||
+      !/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(periodo))) {
+    return failure(res, 'Selecciona un período válido (AAAA-MM).', 400);
+  }
+  const permisos = await users.findPermisos(req.user.rolId);
+  return success(res, await repo.getDashboard(req.user.empresaId, periodo, permisos));
 });
 
 module.exports = router;
