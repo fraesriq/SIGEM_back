@@ -1,0 +1,99 @@
+{
+  "chrome": "Chrome/160.0.8195.19",
+  "E1": {
+    "roles": [
+      "ADMIN",
+      "ADMINISTRATIVO",
+      "BODEGA",
+      "VENTAS",
+      "CONTADOR"
+    ],
+    "cambioRol": "200→403 con la misma sesión",
+    "desactivacion": 401,
+    "configuracionAislada": true
+  },
+  "E2": {
+    "compra": 238,
+    "saldoFinal": 0,
+    "stock": 4,
+    "inventarioAntesDespuesPago": "72351dff1be9cb309724cc0365fc8468310f527eff868fcb04fc63335842ed4a"
+  },
+  "E3": {
+    "ventas": [
+      [
+        126,
+        4,
+        130,
+        70
+      ],
+      [
+        126,
+        0,
+        126,
+        null
+      ],
+      [
+        126,
+        0,
+        126,
+        null
+      ]
+    ],
+    "stock": 2.5,
+    "cuentasPorCobrar": 0,
+    "salidas": 3
+  },
+  "E4": {
+    "bajoAntes": true,
+    "bajoDespues": false,
+    "conteo": 4,
+    "lotesCon7": 2,
+    "lotesCon0": 1,
+    "agotadoExcluido": true
+  },
+  "E5": {
+    "xml": 4,
+    "identidades": 6,
+    "filasExportadas": 7,
+    "originalIdentico": true,
+    "comercialAntesDespues": "7d0bd56f944ebf8434c770971a8eae8bf4a0dc81268b597764cf086bc935c835"
+  },
+  "E6": {
+    "ventas": 388.5,
+    "compras": 357,
+    "margen": 302,
+    "filas": {
+      "ventas": 4,
+      "compras": 2,
+      "inventario": 1
+    },
+    "exportacionesAuditadas": 4,
+    "archivos": {
+      "compras-2026-12-15-2026-12-15.csv": "c132856104cbecc92c98e89a2501647fb8a339f19972db44f2e6006dd2d2e55b",
+      "inventario.csv": "7cb70ea87af2742abad945f6647cefc7b4e93087ec9888788d623b6fe1484efb",
+      "original.xml": "f07c8051436253fa91269e5d5eb4a7eaa4c057b821e0e5db0f0d716c698dccb4",
+      "tributario-2026-12.csv": "6d0888de659da1a0af96602ab43f0f76f84ddb1d183c0d3631e02220dfd961ab",
+      "ventas-2026-12-15-2026-12-15.csv": "b4d6027597ff36bf2cf537455a8e3774f05a7f54a8755968096362c8adb56646"
+    }
+  },
+  "commits": {
+    "backend": "cb6ee6e50f6be761fd5953cc535fc4d9f2a097e3",
+    "frontend": "cfe5a2fcafa81853130ec818596167e3aa5cc6ae"
+  },
+  "pruebas": {
+    "backend": {
+      "ejecutadas": 124,
+      "aprobadas": 124,
+      "omitidas": 0
+    },
+    "frontend": {
+      "ejecutadas": 29,
+      "aprobadas": 29,
+      "archivos": 11
+    },
+    "typecheck": 0,
+    "build": 0,
+    "chunk_kB": 871.97,
+    "gzip_kB": 258.98
+  }
+}
